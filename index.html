@@ -31,7 +31,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(12,12,14,.92);backdrop-f
 .hero{position:relative;padding:80px 0 56px;text-align:center;overflow:hidden}
 .hero::before{content:"";position:absolute;top:-180px;left:50%;transform:translateX(-50%);width:720px;height:420px;background:radial-gradient(ellipse,rgba(255,42,42,.18),transparent 68%);pointer-events:none}
 .badge{display:inline-block;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--dim);font-size:12px;letter-spacing:.4px;margin-bottom:20px}
-.badge b{color:var(--amber)}
+.badge b{color:var(--green)}
 h1{font-size:clamp(38px,7vw,66px);font-weight:800;letter-spacing:-1.5px;line-height:1.05}
 h1 em{font-style:normal;color:var(--red)}
 .sub{color:var(--dim);max-width:640px;margin:16px auto 28px;font-size:17px}
@@ -109,18 +109,18 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
 </div></header>
 
 <div class="hero" id="top"><div class="wrap">
-  <div class="badge">v1.6 &nbsp;•&nbsp; <b>beta / pre-release</b> &nbsp;•&nbsp; portable exe</div>
+  <div class="badge">v1.6 &nbsp;•&nbsp; <b>stable</b> &nbsp;•&nbsp; portable exe</div>
   <h1>Anti<em>LOSE</em></h1>
   <p class="sub">Movement external cheat для Counter-Strike 2. Один exe, без установки Python. Bhop, snap-tap, auto-stop, конфиги и своя система скриптов.</p>
   <div class="cta">
-    <a class="btn red big" href="https://github.com/Dan1il-code/antilose.cheat.dan1il.team.github.io/releases/download/movement_exernal/AntiLOSE.zip">↓ &nbsp;Download AntiLOSE.zip</a>
+    <a class="btn red big" href="https://github.com/Dan1il-code/antilose.cheat.dan1il.team.github.io/releases/latest/download/AntiLOSE.zip">↓ &nbsp;Download AntiLOSE.zip</a>
     <a class="btn big" href="https://github.com/Dan1il-code/antilose.cheat.dan1il.team.github.io/releases" target="_blank">все релизы</a>
   </div>
   <div class="meta mono">windows 10/11 &nbsp;•&nbsp; x64 &nbsp;•&nbsp; movement only</div>
 
   <div class="rel">
-    <div><div class="k">версия</div><div class="v">1.6 beta</div></div>
-    <div><div class="k">тег</div><div class="v">movement_exernal</div></div>
+    <div><div class="k">версия</div><div class="v">1.6</div></div>
+    <div><div class="k">канал</div><div class="v green">latest</div></div>
     <div><div class="k">размер</div><div class="v">33.3 MB</div></div>
     <div><div class="k">дата</div><div class="v">04.12.2026</div></div>
     <div><div class="k">статус</div><div class="v green">available</div></div>
@@ -148,7 +148,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
     <div class="card">
       <div class="k">шаги</div>
       <ol class="steps">
-        <li>Скачай <b>AntiLOSE.zip</b> с <a href="https://github.com/Dan1il-code/antilose.cheat.dan1il.team.github.io/releases/tag/movement_exernal" target="_blank" style="color:var(--red)">GitHub Releases</a> и распакуй в любую папку.</li>
+        <li>Скачай <b>AntiLOSE.zip</b> с <a href="https://github.com/Dan1il-code/antilose.cheat.dan1il.team.github.io/releases" target="_blank" style="color:var(--red)">GitHub Releases</a> и распакуй в любую папку.</li>
         <li>Запусти <b>AntiLOSE.exe</b> от имени администратора.</li>
         <li>В лоадере нажми карточку <b>Counter-Strike 2</b> → <b>Load</b>.</li>
         <li>Зайди в игру и жми <b>INSERT</b> — откроется меню.</li>
@@ -172,12 +172,10 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
       <p style="margin-top:10px">Папки создаются сами рядом с exe. Картинки зашиты внутрь, внешние имеют приоритет — логотип можно менять без пересборки.</p>
     </div>
   </div>
-
-  <h3 style="margin-top:26px">проверка файла</h3>
-  <p class="lead" style="margin-bottom:8px">SHA-256 архива из релиза — сравни, если скачал не с GitHub:</p>
-  <div class="hash" id="sha">786ed06dc06bc651970a28af754d1ce61a734997efc7e2870809fa2d899c02ac</div>
-  <div class="codebox"><div class="top"><span>PowerShell</span><button class="copy">copy</button></div>
-<pre>Get-FileHash .\AntiLOSE.zip -Algorithm SHA256</pre></div>
+  <h3 style="margin-top:26px">прямая ссылка</h3>
+  <p class="lead" style="margin-bottom:8px">Ссылка всегда ведёт на свежий релиз — используй её для README или кнопок в других местах:</p>
+  <div class="codebox"><div class="top"><span>direct url</span><button class="copy">copy</button></div>
+<pre>https://github.com/Dan1il-code/antilose.cheat.dan1il.team.github.io/releases/latest/download/AntiLOSE.zip</pre></div>
 </div></section>
 
 <section id="scripts"><div class="wrap">
