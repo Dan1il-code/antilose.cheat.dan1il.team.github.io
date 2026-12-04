@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AntiLOSE — Movement External Cheat для CS2</title>
-<meta name="description" content="AntiLOSE — portable .exe для CS2: bhop, snap-tap, auto-stop, конфиги и скрипты Lua/Function.">
+<meta name="description" content="AntiLOSE — portable exe для CS2: bhop, snap-tap, auto-stop, конфиги и скрипты Lua/Function. Скачать с GitHub Releases.">
 <style>
 :root{--bg:#0c0c0e;--panel:#131317;--card:#191920;--line:#26262e;--red:#ff2a2a;--red2:#ff5050;--amber:#e8a33d;--green:#59c26f;--txt:#e8e8ea;--dim:#77777f;--off:#33333c}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -27,15 +27,21 @@ header{position:sticky;top:0;z-index:50;background:rgba(12,12,14,.92);backdrop-f
 .btn:hover{border-color:var(--red);color:#fff}
 .btn.red{background:var(--red);border-color:var(--red);color:#0d0d0f;font-weight:700}
 .btn.red:hover{background:var(--red2);border-color:var(--red2)}
-.hero{position:relative;padding:86px 0 64px;text-align:center;overflow:hidden}
+.btn.big{padding:13px 26px;font-size:16px}
+.hero{position:relative;padding:80px 0 56px;text-align:center;overflow:hidden}
 .hero::before{content:"";position:absolute;top:-180px;left:50%;transform:translateX(-50%);width:720px;height:420px;background:radial-gradient(ellipse,rgba(255,42,42,.18),transparent 68%);pointer-events:none}
 .badge{display:inline-block;padding:5px 12px;border:1px solid var(--line);background:var(--panel);color:var(--dim);font-size:12px;letter-spacing:.4px;margin-bottom:20px}
-.badge b{color:var(--green)}
+.badge b{color:var(--amber)}
 h1{font-size:clamp(38px,7vw,66px);font-weight:800;letter-spacing:-1.5px;line-height:1.05}
 h1 em{font-style:normal;color:var(--red)}
-.sub{color:var(--dim);max-width:640px;margin:16px auto 30px;font-size:17px}
+.sub{color:var(--dim);max-width:640px;margin:16px auto 28px;font-size:17px}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.meta{margin-top:26px;color:var(--dim);font-size:13px}
+.meta{margin-top:22px;color:var(--dim);font-size:13px}
+.rel{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin:30px auto 0;padding:16px 20px;max-width:720px;background:var(--card);border:1px solid var(--line)}
+.rel div{text-align:left}
+.rel .k{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.7px}
+.rel .v{font-family:Consolas,monospace;font-size:14px;color:var(--txt)}
+.rel .v.green{color:var(--green)}
 section{padding:56px 0;border-top:1px solid var(--line)}
 h2{font-size:30px;font-weight:800;letter-spacing:-.5px;margin-bottom:6px}
 h2 em{font-style:normal;color:var(--red)}
@@ -68,6 +74,7 @@ td:last-child{color:var(--dim)}
 .note{border-left:3px solid var(--amber);background:rgba(232,163,61,.07);padding:13px 16px;color:#e2cfa8;font-size:14px;margin:16px 0}
 .note.red{border-color:var(--red);background:rgba(255,42,42,.07);color:#f0c3c3}
 .note.green{border-color:var(--green);background:rgba(89,194,111,.07);color:#c8e6cf}
+.hash{background:#08080a;border:1px solid var(--line);padding:12px 14px;font-family:Consolas,monospace;font-size:12.5px;color:var(--green);word-break:break-all;margin-top:8px}
 .tree{background:#08080a;border:1px solid var(--line);padding:16px 18px;color:var(--dim);font-size:13.5px;white-space:pre}
 .tree b{color:var(--amber);font-weight:400}
 ol.steps{margin-left:20px;color:var(--dim);font-size:15px}
@@ -75,9 +82,9 @@ ol.steps li{margin:8px 0}
 ol.steps b{color:var(--txt)}
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-size:13px}
 .frow{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.flinks{display:flex;gap:14px}
+.flinks{display:flex;gap:14px;flex-wrap:wrap}
 .flinks a:hover{color:var(--red)}
-@media(max-width:760px){.nav nav{display:none}.hero{padding:56px 0 40px}}
+@media(max-width:760px){.nav nav{display:none}.hero{padding:52px 0 36px}.rel{gap:16px}}
 </style>
 </head>
 <body>
@@ -95,20 +102,29 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
     <a href="#build">сборка</a>
   </nav>
   <div class="right">
+    <a class="btn" href="https://github.com/Dan1il-code/antilose.cheat.dan1il.team.github.io" target="_blank">GitHub</a>
     <a class="btn" href="https://t.me/antilose_tg" target="_blank">TG</a>
     <a class="btn" href="https://discord.gg/DFPu8rUNxr" target="_blank">DS</a>
   </div>
 </div></header>
 
 <div class="hero" id="top"><div class="wrap">
-  <div class="badge">build 1.6 &nbsp;•&nbsp; <b>available</b> &nbsp;•&nbsp; portable exe</div>
+  <div class="badge">v1.6 &nbsp;•&nbsp; <b>beta / pre-release</b> &nbsp;•&nbsp; portable exe</div>
   <h1>Anti<em>LOSE</em></h1>
   <p class="sub">Movement external cheat для Counter-Strike 2. Один exe, без установки Python. Bhop, snap-tap, auto-stop, конфиги и своя система скриптов.</p>
   <div class="cta">
-    <a class="btn red" href="https://t.me/antilose_tg/68" target="_blank">↓ &nbsp;Download AntiLOSE.zip</a>
-    <a class="btn" href="#build">собрать самому</a>
+    <a class="btn red big" href="https://github.com/Dan1il-code/antilose.cheat.dan1il.team.github.io/releases/download/movement_exernal/AntiLOSE.zip">↓ &nbsp;Download AntiLOSE.zip</a>
+    <a class="btn big" href="https://github.com/Dan1il-code/antilose.cheat.dan1il.team.github.io/releases" target="_blank">все релизы</a>
   </div>
-  <div class="meta mono">windows 10/11 &nbsp;•&nbsp; x64 &nbsp;•&nbsp; movement only &nbsp;•&nbsp; ~20 mb</div>
+  <div class="meta mono">windows 10/11 &nbsp;•&nbsp; x64 &nbsp;•&nbsp; movement only</div>
+
+  <div class="rel">
+    <div><div class="k">версия</div><div class="v">1.6 beta</div></div>
+    <div><div class="k">тег</div><div class="v">movement_exernal</div></div>
+    <div><div class="k">размер</div><div class="v">33.3 MB</div></div>
+    <div><div class="k">дата</div><div class="v">04.12.2026</div></div>
+    <div><div class="k">статус</div><div class="v green">available</div></div>
+  </div>
 </div></div>
 
 <section id="features"><div class="wrap">
@@ -122,6 +138,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
     <div class="card"><div class="k">scripts</div><h3>2 типа</h3><p>Lua-скрипты через <code>def</code> в песочнице и Function-скрипты на Python 3.13.</p></div>
     <div class="card"><div class="k">portable</div><h3>один файл</h3><p>Собран PyInstaller в onefile. Картинки можно менять снаружи — папка resources рядом.</p></div>
   </div>
+  <div class="note">Snap-tap и auto-stop взаимоисключающие: включение одного автоматически гасит другое — иначе они дёргают одни и те же клавиши.</div>
 </div></section>
 
 <section id="install"><div class="wrap">
@@ -129,14 +146,14 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
   <p class="lead">Python не нужен — всё уже внутри exe.</p>
   <div class="grid g2">
     <div class="card">
-      <div class="k">обычный путь</div>
+      <div class="k">шаги</div>
       <ol class="steps">
-        <li>Скачай <b>AntiLOSE.zip</b> и распакуй в любую папку.</li>
-        <li>Запусти <b>AntiLOSE.exe</b> (лучше от имени администратора).</li>
+        <li>Скачай <b>AntiLOSE.zip</b> с <a href="https://github.com/Dan1il-code/antilose.cheat.dan1il.team.github.io/releases/tag/movement_exernal" target="_blank" style="color:var(--red)">GitHub Releases</a> и распакуй в любую папку.</li>
+        <li>Запусти <b>AntiLOSE.exe</b> от имени администратора.</li>
         <li>В лоадере нажми карточку <b>Counter-Strike 2</b> → <b>Load</b>.</li>
         <li>Зайди в игру и жми <b>INSERT</b> — откроется меню.</li>
       </ol>
-      <div class="note">Windows SmartScreen может ругаться на неподписанный exe: «Подробнее» → «Выполнить в любом случае». Антивирусы иногда дают ложное срабатывание на PyInstaller — это нормально.</div>
+      <div class="note">Windows SmartScreen ругается на неподписанный exe: «Подробнее» → «Выполнить в любом случае». Антивирусы иногда дают ложное срабатывание на PyInstaller — это нормально.</div>
     </div>
     <div class="card">
       <div class="k">файлы</div>
@@ -152,9 +169,15 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
 │   ├── example.py
 │   └── lib/        (свои модули)
 └── antilose_err.log</div>
-      <p style="margin-top:10px">Папки создаются сами рядом с exe. Внутри exe картинки тоже зашиты — внешние просто имеют приоритет, можно менять логотип без пересборки.</p>
+      <p style="margin-top:10px">Папки создаются сами рядом с exe. Картинки зашиты внутрь, внешние имеют приоритет — логотип можно менять без пересборки.</p>
     </div>
   </div>
+
+  <h3 style="margin-top:26px">проверка файла</h3>
+  <p class="lead" style="margin-bottom:8px">SHA-256 архива из релиза — сравни, если скачал не с GitHub:</p>
+  <div class="hash" id="sha">786ed06dc06bc651970a28af754d1ce61a734997efc7e2870809fa2d899c02ac</div>
+  <div class="codebox"><div class="top"><span>PowerShell</span><button class="copy">copy</button></div>
+<pre>Get-FileHash .\AntiLOSE.zip -Algorithm SHA256</pre></div>
 </div></section>
 
 <section id="scripts"><div class="wrap">
@@ -276,15 +299,15 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
       <div class="note">Нужны права администратора при каждом запуске? Добавь флаг <code>--uac-admin</code>.</div>
     </div>
   </div>
-  <div class="note red">Не собирай exe из папки, где лежат твои личные конфиги — в onefile попадает только то, что указано в <code>--add-data</code>, но папку <code>resources</code> проверь перед публикацией.</div>
 </div></section>
 
 <footer><div class="wrap frow">
   <div>AntiLOSE © 2026 &nbsp;•&nbsp; movement external &nbsp;•&nbsp; by dan1il</div>
   <div class="flinks">
+    <a href="https://github.com/Dan1il-code/antilose.cheat.dan1il.team.github.io" target="_blank">github</a>
+    <a href="https://github.com/Dan1il-code/antilose.cheat.dan1il.team.github.io/releases" target="_blank">releases</a>
     <a href="https://t.me/antilose_tg" target="_blank">telegram</a>
     <a href="https://discord.gg/DFPu8rUNxr" target="_blank">discord</a>
-    <a href="https://t.me/antilose_tg/68" target="_blank">download</a>
   </div>
 </div></footer>
 
