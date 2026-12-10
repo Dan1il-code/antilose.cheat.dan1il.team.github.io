@@ -85,6 +85,43 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
 .flinks{display:flex;gap:14px;flex-wrap:wrap}
 .flinks a:hover{color:var(--red)}
 @media(max-width:760px){.nav nav{display:none}.hero{padding:52px 0 36px}.rel{gap:16px}}
+
+/* AntiLOSE visual refresh — Neverlose-inspired layout */
+:root{--bg:#111115;--panel:#17171d;--card:#0b0b0e;--line:#292930;--red:#ed424b;--red2:#ff6269;--txt:#f0f0f2;--dim:#898991;--off:#303038;--green:#61cf91;--amber:#d9aa68;--side:238px;--top:76px}
+html{scroll-padding-top:calc(var(--top) + 22px);scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 68% 0%,rgba(237,66,75,.055),transparent 34%),var(--bg);font-size:15px;line-height:1.65}
+.wrap{max-width:1180px;padding-left:34px;padding-right:34px}
+header{height:var(--top);background:rgba(15,15,19,.96);border-top:4px solid var(--red);border-bottom:1px solid #25252c;box-shadow:0 8px 30px #0003}
+.nav{height:100%;gap:16px}
+.brand{font-size:23px;letter-spacing:-.6px;gap:12px}.brand img,.brand .mark{width:42px;height:40px}.brand .mark{background:linear-gradient(145deg,#f24b55,#a90d1b);font-size:16px;box-shadow:0 4px 18px #ed424b33}
+.brand span{color:var(--txt)}.brand span:before{content:""}.nav nav{display:none}
+.nav .right{gap:7px}.btn{border-radius:3px;padding:9px 13px;background:#1a1a20;border-color:#303039;font-family:Consolas,monospace;font-size:13px}.btn.red{background:var(--red);color:#fff;border-color:var(--red)}
+.app-shell{min-height:calc(100vh - var(--top))}.side-nav{position:fixed;z-index:20;left:0;top:var(--top);bottom:0;width:var(--side);background:#151519;border-right:1px solid #27272e;padding:24px 0 18px;display:flex;flex-direction:column}
+.side-label{padding:0 22px 14px;color:#55555f;font:11px Consolas,monospace;letter-spacing:1.6px;text-transform:uppercase}
+.side-nav a{height:57px;display:flex;align-items:center;gap:13px;padding:0 21px;color:#92929a;border-left:3px solid transparent;font:600 15px Consolas,monospace;transition:.18s}
+.side-nav a .nav-num{color:#55555e;font-size:11px;width:18px}.side-nav a:hover{color:#f4f4f5;background:#1b1b21}.side-nav a.active{color:var(--red);background:#1c1b21;border-left-color:var(--red)}
+.side-bottom{margin-top:auto;padding:17px 22px;border-top:1px solid #282830;color:#696972;font:12px Consolas,monospace}.side-bottom b{color:var(--green);font-weight:500}
+.site-main{margin-left:var(--side);min-width:0}.site-main .wrap{max-width:1180px}
+.hero{padding:78px 0 58px;text-align:left;border-bottom:1px solid var(--line);background:linear-gradient(115deg,rgba(237,66,75,.07),transparent 58%)}
+.hero:before{left:58%;top:-200px;width:780px;height:450px;background:radial-gradient(ellipse,rgba(237,66,75,.16),transparent 68%)}
+.hero .badge{border-color:#34343d;background:#19191f;border-radius:2px}.hero h1{font-size:clamp(48px,6.6vw,82px);letter-spacing:-2.8px}.hero h1 em,h2 em{color:var(--red)}
+.hero .sub{margin:19px 0 28px;max-width:650px;font-size:18px;color:#a0a0a8}.hero .cta{justify-content:flex-start}.hero .meta{margin-top:19px}.rel{justify-content:flex-start;margin:34px 0 0;max-width:790px;background:#101014;border-color:#2b2b33;border-radius:3px;gap:0;padding:0}.rel>div{padding:14px 22px;border-right:1px solid #2b2b33;min-width:130px}.rel>div:last-child{border:0}.rel .k{font:10px Consolas,monospace;letter-spacing:1.2px}.rel .v{font-size:14px}
+section{padding:58px 0;border-top:0;border-bottom:1px solid #25252c;scroll-margin-top:calc(var(--top) + 18px)}
+section h2{font-size:34px;letter-spacing:-.8px;margin-bottom:8px}section .lead{max-width:850px;font-size:15px;color:#92929b;margin-bottom:25px}
+.card{background:linear-gradient(145deg,#111115,#0b0b0e);border:1px solid #292930;border-radius:3px;padding:23px;transition:transform .18s,border-color .18s,background .18s}.card:hover{border-color:#48404a;transform:translateY(-2px);background:#121216}.card .k{font:11px Consolas,monospace;letter-spacing:1.3px;color:var(--red)}.card h3{font-size:20px;letter-spacing:-.3px}.card p{font-size:14px;line-height:1.7;color:#9999a1}
+.grid{gap:13px}.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.note{border-radius:2px;padding:14px 17px;background:rgba(217,170,104,.075);border-left-width:3px}.note.red{background:rgba(237,66,75,.075)}.note.green{background:rgba(97,207,145,.07)}
+.tabs{gap:7px}.tab{border-radius:2px;background:#141419;border-color:#303039;padding:10px 17px}.tab.on{background:var(--red);color:#fff;border-color:var(--red)}
+pre{border-radius:2px;background:#070709;border-color:#2b2b33;border-left-color:var(--red);font-size:13px}.codebox .top{background:#19191f;border-color:#303039}.copy{border-radius:2px;background:#303038}.copy.ok{background:#347a53;color:white}
+.tblwrap{border-radius:3px;background:#101014;border-color:#2c2c34}th,td{padding:13px 15px}th{background:#19191f;color:#9a9aa2}tr:hover td{background:#17171d}td.mono{color:#e2ad71}
+.tree{border-radius:3px;border-color:#2b2b33;background:#08080b;overflow:auto}footer{background:#0d0d10;border-top:1px solid #292930;padding:28px 0}.flinks a{padding:5px 8px;border:1px solid #292930;border-radius:2px}
+/* section entrance and scroll indicator */
+#scroll-progress{position:fixed;z-index:100;top:0;left:0;height:3px;width:0;background:var(--red);box-shadow:0 0 12px #ed424b88}
+.back-top{position:fixed;right:22px;bottom:22px;z-index:30;width:42px;height:42px;border:1px solid #3a3a43;background:#17171d;color:#eee;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:.2s}.back-top.show{opacity:1;pointer-events:auto}.back-top:hover{background:var(--red);border-color:var(--red)}
+@media(max-width:1050px){:root{--side:205px}.wrap{padding-left:26px;padding-right:26px}.nav .right .btn{padding:8px 10px}.rel>div{min-width:115px;padding:13px 15px}}
+@media(max-width:760px){:root{--top:66px;--side:0px}header{height:var(--top)}.wrap{padding-left:17px;padding-right:17px}.nav{gap:10px}.brand{font-size:20px}.brand img,.brand .mark{width:36px;height:35px}.nav .right{gap:5px}.nav .right .btn{font-size:11px;padding:7px 8px}.app-shell{min-height:calc(100vh - var(--top))}.side-nav{position:sticky;top:var(--top);bottom:auto;width:100%;height:55px;display:flex;flex-direction:row;overflow-x:auto;padding:0;background:#151519;border-right:0;border-bottom:1px solid #303039;white-space:nowrap}.side-label,.side-bottom{display:none}.side-nav a{height:55px;min-width:max-content;padding:0 15px;border-left:0;border-bottom:3px solid transparent;font-size:13px}.side-nav a .nav-num{display:none}.side-nav a.active{border-bottom-color:var(--red)}.site-main{margin-left:0}.hero{padding:50px 0 37px}.hero h1{font-size:clamp(44px,13vw,68px)}.hero .sub{font-size:16px}.rel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:25px}.rel>div{min-width:0;border-bottom:1px solid #2b2b33;padding:12px 14px}.rel>div:nth-child(2n){border-right:0}.rel>div:last-child{border-bottom:0}.rel .v{font-size:13px}section{padding:42px 0}section h2{font-size:29px}.g3,.g2{grid-template-columns:1fr}.card{padding:19px}.tblwrap{margin:0 -2px}th,td{padding:10px 11px;font-size:13px}pre{font-size:12px;padding:13px}.back-top{right:13px;bottom:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -107,7 +144,19 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
     <a class="btn" href="https://discord.gg/DFPu8rUNxr" target="_blank">DS</a>
   </div>
 </div></header>
-
+<div id="scroll-progress"></div>
+<div class="app-shell">
+<aside class="side-nav" aria-label="Навигация по сайту">
+  <div class="side-label">AntiLOSE / navigation</div>
+  <a href="#top" class="active"><span class="nav-num">01</span> overview</a>
+  <a href="#features"><span class="nav-num">02</span> возможности</a>
+  <a href="#install"><span class="nav-num">03</span> установка</a>
+  <a href="#scripts"><span class="nav-num">04</span> scripts</a>
+  <a href="#api"><span class="nav-num">05</span> API reference</a>
+  <a href="#build"><span class="nav-num">06</span> сборка</a>
+  <div class="side-bottom">movement external<br><b>●</b> documentation / 1.0 BETA</div>
+</aside>
+<main class="site-main">
 <div class="hero" id="top"><div class="wrap">
   <div class="badge">v1.0 BETA &nbsp;•&nbsp; <b>stable</b> &nbsp;•&nbsp; portable exe</div>
   <h1>Anti<em>LOSE</em></h1>
@@ -308,8 +357,28 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--dim);font-siz
     <a href="https://discord.gg/DFPu8rUNxr" target="_blank">discord</a>
   </div>
 </div></footer>
+</main>
+</div>
+<button class="back-top" type="button" aria-label="Наверх">↑</button>
 
 <script>
+// Navigation state, scroll progress and back-to-top control.
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.side-nav a'));
+  var progress=document.getElementById('scroll-progress');
+  var back=document.querySelector('.back-top');
+  var sections=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  function update(){
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    progress.style.width=(max>0?(window.scrollY/max*100):0)+'%';
+    back.classList.toggle('show',window.scrollY>420);
+    var active=sections[0];
+    sections.forEach(function(sec){if(sec.getBoundingClientRect().top<window.innerHeight*.38)active=sec});
+    links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+active.id)});
+  }
+  window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();
+  back.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+})();
 document.querySelectorAll('.tab').forEach(function(t){
   t.addEventListener('click',function(){
     document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
@@ -318,13 +387,12 @@ document.querySelectorAll('.tab').forEach(function(t){
     document.getElementById('p-'+t.dataset.p).classList.add('on');
   });
 });
+function fallbackCopy(text,done){var el=document.createElement('textarea');el.value=text;el.style.position='fixed';el.style.opacity='0';document.body.appendChild(el);el.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(el)}
 document.querySelectorAll('.copy').forEach(function(b){
   b.addEventListener('click',function(){
     var pre=b.closest('.codebox').querySelector('pre');
-    navigator.clipboard.writeText(pre.innerText).then(function(){
-      b.textContent='copied';b.classList.add('ok');
-      setTimeout(function(){b.textContent='copy';b.classList.remove('ok')},1400);
-    });
+    var done=function(){b.textContent='copied';b.classList.add('ok');setTimeout(function(){b.textContent='copy';b.classList.remove('ok')},1400)};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(pre.innerText).then(done).catch(function(){fallbackCopy(pre.innerText,done)})}else{fallbackCopy(pre.innerText,done)};
   });
 });
 </script>
