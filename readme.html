@@ -1,317 +1,1419 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!doctype html>
+<html lang="ru" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AntiLOSE — README / документация</title>
-<meta name="description" content="Полная документация AntiLOSE: установка, возможности, скрипты, API, сборка.">
+<meta name="description" content="AntiLOSE 1.1 BETA — movement external для CS2: bhop, snap-tap, auto-stop, auto-shoot, auto-revolver, anti-hit, crosshair, tweek GSI, fun, скрипты и конфиги.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0c0c0e;--panel:#131317;--card:#191920;--line:#26262e;--red:#ff2a2a;--red2:#ff5050;--amber:#e8a33d;--green:#59c26f;--txt:#e8e8ea;--dim:#77777f;--off:#33333c}
+/* ============ ПАЛИТРА ============ */
+:root{
+  --bg:#07080c; --bg2:#0a0c13; --surface:#10131c; --surface2:#161a26; --line:#242a3a;
+  --red:#ff2a2a; --red2:#ff5c5c; --magenta:#ff2a6d; --amber:#e8a33d; --green:#59c26f;
+  --blue:#4aa3ff; --violet:#b06bff; --cyan:#31d6c8;
+  --txt:#e9ecf5; --dim:#8b93a7; --off:#39405a;
+  --shadow:0 24px 60px -24px rgba(0,0,0,.85);
+  --nav:64px; --r:4px;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,"Cascadia Mono",monospace;
+  --sans:"Space Grotesk","Segoe UI",Roboto,Arial,sans-serif;
+}
+html[data-theme="newyear"]{
+  --bg:#05121e; --bg2:#081a29; --surface:#0d2233; --surface2:#123049; --line:#1d4160;
+  --red:#e8434a; --red2:#ff7b7b; --magenta:#ff5f8a; --amber:#f2c14e; --green:#3fbf7f;
+  --blue:#6ec1ff; --violet:#c39bff; --cyan:#4fe3d0;
+  --txt:#eaf4ff; --dim:#89aac4; --off:#2c5170;
+}
+html[data-theme="frost"]{
+  --bg:#e9eff7; --bg2:#f3f7fc; --surface:#ffffff; --surface2:#f2f6fb; --line:#c9d8e8;
+  --red:#cf2233; --red2:#e8556a; --magenta:#c9256b; --amber:#9a6a08; --green:#1f7a4d;
+  --blue:#1668c7; --violet:#7a3fd0; --cyan:#0f8f86;
+  --txt:#101a24; --dim:#546a80; --off:#b6c7d8;
+  --shadow:0 20px 46px -26px rgba(20,40,70,.4);
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.65}
-code,pre,.mono{font-family:Consolas,"Courier New",monospace}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:980px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;z-index:50;background:rgba(12,12,14,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:16px;height:58px;flex-wrap:wrap}
-.brand{font-weight:800;font-size:17px}
-.brand span{color:var(--red)}
-.nav nav{display:flex;gap:14px;flex-wrap:wrap}
-.nav nav a{color:var(--dim);font-size:13px}
-.nav nav a:hover{color:var(--txt)}
-.nav .right{margin-left:auto;display:flex;gap:8px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:13px;cursor:pointer}
-.btn:hover{border-color:var(--red)}
-.btn.red{background:var(--red);border-color:var(--red);color:#0d0d0f;font-weight:700}
-.btn.red:hover{background:var(--red2)}
-.hero{padding:60px 0 40px;text-align:center}
-h1{font-size:clamp(34px,6vw,56px);font-weight:800;letter-spacing:-1px}
-h1 em{font-style:normal;color:var(--red)}
-.sub{color:var(--dim);max-width:640px;margin:12px auto 22px}
-.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
-.badges img{height:26px}
-section{padding:44px 0;border-top:1px solid var(--line)}
-h2{font-size:26px;font-weight:800;margin-bottom:6px}
+body{
+  background:var(--bg); color:var(--txt); font-family:var(--sans);
+  font-size:15px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden; transition:background .45s ease,color .45s ease;
+}
+/* ============ ФОН ============ */
+.bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none}
+.aurora{position:absolute;inset:-25%;filter:blur(90px);opacity:.5}
+html[data-theme="frost"] .aurora{opacity:.32}
+.aurora i{position:absolute;display:block;border-radius:50%}
+.aurora i:nth-child(1){width:52vw;height:52vw;left:-8vw;top:-10vw;
+  background:radial-gradient(circle at 40% 40%,var(--red),transparent 66%);animation:drift1 26s ease-in-out infinite}
+.aurora i:nth-child(2){width:46vw;height:46vw;right:-6vw;top:6vh;
+  background:radial-gradient(circle at 60% 40%,var(--magenta),transparent 66%);animation:drift2 32s ease-in-out infinite}
+.aurora i:nth-child(3){width:44vw;height:44vw;left:24vw;bottom:-16vw;
+  background:radial-gradient(circle at 50% 50%,var(--blue),transparent 68%);animation:drift3 38s ease-in-out infinite;opacity:.6}
+@keyframes drift1{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vw,7vh,0) scale(1.12)}}
+@keyframes drift2{0%,100%{transform:translate3d(0,0,0) scale(1.05)}50%{transform:translate3d(-7vw,10vh,0) scale(.92)}}
+@keyframes drift3{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-9vw,-8vh,0)}}
+.grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.gridlines{position:absolute;inset:0;opacity:.35;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000,transparent 75%);
+  mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000,transparent 75%)}
+#snow{position:fixed;inset:0;z-index:60;pointer-events:none;display:none}
+/* ============ СКРОЛЛБАР ============ */
+*{scrollbar-width:thin;scrollbar-color:var(--red) var(--surface)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--surface);border-left:1px solid var(--line)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--red),var(--magenta));border:2px solid var(--surface);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--red2),var(--red))}
+::-webkit-scrollbar-corner{background:var(--surface)}
+/* ============ КАРКАС ============ */
+.shell{position:relative;z-index:2}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+header{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:50;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid var(--line)}
+.hd{height:var(--nav);display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.3px;flex:none}
+.mark{width:26px;height:26px;flex:none;position:relative;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--red),var(--magenta));border-radius:3px;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--red) 50%,transparent),0 6px 18px -6px var(--red)}
+.mark span{font:700 10px/1 var(--mono);color:#fff;letter-spacing:.5px}
+.brand b{font-weight:700}
+.brand i{font-style:normal;color:var(--red)}
+nav.top{display:flex;gap:2px;margin-left:8px;overflow:hidden}
+nav.top a{font:500 12.5px/1 var(--sans);color:var(--dim);padding:9px 11px;border-radius:3px;
+  text-decoration:none;white-space:nowrap;transition:.18s;position:relative}
+nav.top a:hover{color:var(--txt);background:var(--surface)}
+nav.top a.on{color:var(--red)}
+nav.top a.on::after{content:"";position:absolute;left:11px;right:11px;bottom:2px;height:2px;background:var(--red)}
+.hd .right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.themes{display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--surface)}
+.themes button{border:0;background:transparent;color:var(--dim);cursor:pointer;
+  font:600 11px/1 var(--mono);padding:7px 9px;transition:.18s}
+.themes button:hover{color:var(--txt);background:var(--surface2)}
+.themes button.on{background:linear-gradient(180deg,var(--red),var(--magenta));color:#fff}
+.burger{display:none;width:36px;height:32px;border:1px solid var(--line);background:var(--surface);
+  border-radius:3px;cursor:pointer;color:var(--txt);align-items:center;justify-content:center}
+.burger svg{width:16px;height:16px}
+.progress{position:fixed;top:var(--nav);left:0;height:2px;z-index:51;width:0;
+  background:linear-gradient(90deg,var(--red),var(--magenta),var(--violet));box-shadow:0 0 12px var(--red)}
+.mobnav{position:fixed;top:var(--nav);left:0;right:0;z-index:49;background:var(--surface);
+  border-bottom:1px solid var(--line);display:none;padding:10px 20px 16px}
+.mobnav.open{display:block}
+.mobnav a{display:block;padding:10px 6px;color:var(--dim);text-decoration:none;
+  font:600 13px var(--mono);border-bottom:1px solid var(--line)}
+.mobnav a:last-child{border-bottom:0}
+.mobnav a.on{color:var(--red)}
+/* ============ ОБЩЕЕ ============ */
+section{scroll-margin-top:calc(var(--nav) + 22px);padding:74px 0;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 10.5px/1 var(--mono);
+  letter-spacing:2.2px;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--red)}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:700;letter-spacing:-.9px;line-height:1.1;margin-bottom:10px}
 h2 em{font-style:normal;color:var(--red)}
-h3{font-size:17px;margin:18px 0 8px}
-.lead{color:var(--dim);margin-bottom:20px;font-size:14.5px}
-.grid{display:grid;gap:12px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);padding:16px 18px}
-.card .k{color:var(--red);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
-.card p{color:var(--dim);font-size:13.5px}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
-td.mono{color:var(--amber);white-space:nowrap}
-td:last-child{color:var(--dim)}
-.tblwrap{overflow-x:auto;border:1px solid var(--line);background:var(--card)}
-pre{background:#08080a;border:1px solid var(--line);border-left:3px solid var(--red);padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.6;color:#d6d6da}
-.codebox{margin:10px 0}
-.codebox .top{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid var(--line);border-bottom:none;padding:6px 10px;font-size:11.5px;color:var(--dim)}
-.copy{background:var(--off);border:none;color:var(--txt);padding:3px 10px;font-size:10.5px;cursor:pointer;font-family:Consolas,monospace}
-.copy:hover{background:var(--red);color:#0d0d0f}
-.copy.ok{background:var(--green);color:#0d0d0f}
-.note{border-left:3px solid var(--amber);background:rgba(232,163,61,.07);padding:11px 14px;color:#e2cfa8;font-size:13.5px;margin:14px 0}
-.note.red{border-color:var(--red);background:rgba(255,42,42,.07);color:#f0c3c3}
-.note.green{border-color:var(--green);background:rgba(89,194,111,.07);color:#c8e6cf}
-ol.steps{margin-left:20px;color:var(--dim);font-size:14px}
-ol.steps li{margin:7px 0}
-ol.steps b{color:var(--txt)}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-size:12.5px}
-.frow{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.flinks{display:flex;gap:12px;flex-wrap:wrap}
+.sub{color:var(--dim);max-width:70ch;margin-bottom:28px}
+h3{font-size:16px;font-weight:700;letter-spacing:-.2px;margin-bottom:8px}
+p{color:color-mix(in srgb,var(--txt) 82%,var(--dim))}
+a{color:var(--red2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);position:relative}
+.card::before{content:"";position:absolute;inset:0;border-radius:var(--r);pointer-events:none;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--txt) 5%,transparent),transparent 42%)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 12.5px/1 var(--mono);
+  padding:12px 18px;border-radius:3px;border:1px solid var(--line);background:var(--surface);
+  color:var(--txt);cursor:pointer;text-decoration:none;transition:.2s;white-space:nowrap}
+.btn:hover{border-color:var(--red);color:var(--red2);transform:translateY(-1px)}
+.btn.pri{background:linear-gradient(135deg,var(--red),var(--magenta));border-color:transparent;color:#fff;
+  box-shadow:0 12px 30px -14px var(--red)}
+.btn.pri:hover{color:#fff;filter:brightness(1.12);box-shadow:0 16px 36px -14px var(--red)}
+.btn svg{width:14px;height:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 10.5px/1 var(--mono);
+  padding:5px 9px;border:1px solid var(--line);border-radius:999px;color:var(--dim);background:var(--surface)}
+.chip.ok{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,var(--line))}
+.chip.warn{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 40%,var(--line))}
+.chip.info{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
+.chip.hot{color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,var(--line))}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.note{border-left:2px solid var(--amber);background:color-mix(in srgb,var(--amber) 8%,var(--surface));
+  padding:12px 14px;border-radius:0 3px 3px 0;color:color-mix(in srgb,var(--txt) 88%,var(--amber));font-size:13.5px}
+.note.danger{border-color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--surface));
+  color:color-mix(in srgb,var(--txt) 88%,var(--red))}
+.note.info{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 9%,var(--surface));
+  color:color-mix(in srgb,var(--txt) 88%,var(--blue))}
+.note b{color:var(--txt)}
+kbd{font:600 11px/1 var(--mono);background:var(--surface2);border:1px solid var(--line);
+  border-bottom-width:2px;border-radius:3px;padding:4px 7px;color:var(--txt);display:inline-block}
+code.inl{font:500 12.5px var(--mono);background:var(--surface2);border:1px solid var(--line);
+  padding:2px 6px;border-radius:3px;color:var(--cyan)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+/* ============ КОД ============ */
+.code{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.code .bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);
+  background:var(--surface);font:600 10.5px/1 var(--mono);color:var(--dim);letter-spacing:1px;text-transform:uppercase}
+.code .bar .lamps{display:flex;gap:5px;margin-right:4px}
+.code .bar .lamps i{width:7px;height:7px;border-radius:50%;display:block}
+.code .bar .lamps i:nth-child(1){background:var(--red)}
+.code .bar .lamps i:nth-child(2){background:var(--amber)}
+.code .bar .lamps i:nth-child(3){background:var(--green)}
+.code pre{margin:0;padding:14px 15px;overflow:auto;font:400 12.5px/1.75 var(--mono);color:color-mix(in srgb,var(--txt) 92%,var(--blue))}
+.copy{margin-left:auto;border:1px solid var(--line);background:var(--surface2);color:var(--dim);
+  font:600 10px/1 var(--mono);padding:6px 9px;border-radius:3px;cursor:pointer;transition:.18s;letter-spacing:.6px}
+.copy:hover{color:var(--red2);border-color:var(--red)}
+.copy.done{color:var(--green);border-color:var(--green)}
+.tok-c{color:var(--dim);font-style:italic}
+.tok-k{color:var(--magenta)}
+.tok-s{color:var(--green)}
+.tok-n{color:var(--amber)}
+.tok-f{color:var(--blue)}
+/* ============ HERO ============ */
+.hero{padding-top:calc(var(--nav) + 62px);padding-bottom:56px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:38px;align-items:center}
+.wordmark{font-size:clamp(46px,8.4vw,96px);font-weight:700;letter-spacing:-3.5px;line-height:.92;margin:6px 0 14px}
+.wordmark .a{color:var(--txt)}
+.wordmark .l{color:var(--red);text-shadow:0 0 46px color-mix(in srgb,var(--red) 55%,transparent)}
+.hero .lead{font-size:16.5px;color:var(--dim);max-width:56ch;margin-bottom:20px}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:18px;font:500 12px var(--mono);color:var(--dim)}
+.hero-meta b{color:var(--txt);font-weight:600}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.panel-h{display:flex;align-items:center;gap:9px;padding:11px 14px;border-bottom:1px solid var(--line);
+  font:700 10.5px/1 var(--mono);letter-spacing:1.8px;text-transform:uppercase;color:var(--dim)}
+.panel-h .dot{color:var(--green)}
+.panel-b{padding:16px}
+.wm-demo{background:#05060a;border:1px solid var(--line);border-top:2px solid var(--red);
+  padding:9px 13px;font:700 13.5px/1 var(--mono);display:flex;gap:9px;align-items:center;
+  flex-wrap:wrap;border-radius:2px;color:#e9ecf5}
+.wm-demo .sep{color:#5a6379}
+.wm-demo .n{color:#fff}
+.wm-demo .l{color:var(--red)}
+.wm-demo .v{color:#cfd6e6}
+.field{display:flex;align-items:center;gap:9px;margin-top:13px}
+.field label{font:600 10.5px var(--mono);letter-spacing:1.2px;text-transform:uppercase;color:var(--dim);flex:none}
+input[type=text],input[type=number],select{background:var(--bg2);border:1px solid var(--line);color:var(--txt);
+  font:500 12.5px var(--mono);padding:9px 10px;border-radius:3px;width:100%;transition:.18s;font-family:var(--mono)}
+input[type=text]:focus,input[type=number]:focus,select:focus{outline:0;border-color:var(--red);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 18%,transparent)}
+select{cursor:pointer;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);
+  background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:28px}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:15px 14px;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--red)}
+.stat:nth-child(2)::after{background:var(--blue)}
+.stat:nth-child(3)::after{background:var(--green)}
+.stat:nth-child(4)::after{background:var(--violet)}
+.stat b{display:block;font:700 25px/1 var(--mono);letter-spacing:-1px;margin-bottom:5px}
+.stat span{font:500 11px var(--mono);color:var(--dim);letter-spacing:.6px}
+/* ============ ФИЧИ ============ */
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.filters button{font:600 11px/1 var(--mono);letter-spacing:.8px;padding:8px 13px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--dim);cursor:pointer;transition:.18s}
+.filters button:hover{color:var(--txt);border-color:var(--dim)}
+.filters button.on{background:linear-gradient(135deg,var(--red),var(--magenta));color:#fff;border-color:transparent}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:14px}
+.f{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:17px;
+  transition:.25s;position:relative;overflow:hidden}
+.f::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;
+  background:linear-gradient(90deg,var(--red),var(--magenta));transform:scaleX(0);transform-origin:left;transition:.3s}
+.f:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--red) 45%,var(--line));box-shadow:var(--shadow)}
+.f:hover::after{transform:scaleX(1)}
+.f.hide{display:none}
+.f .ic{width:32px;height:32px;border-radius:3px;display:grid;place-items:center;margin-bottom:11px;
+  background:color-mix(in srgb,var(--red) 14%,var(--surface2));border:1px solid color-mix(in srgb,var(--red) 30%,var(--line))}
+.f .ic svg{width:16px;height:16px;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.f[data-c="visual"] .ic{background:color-mix(in srgb,var(--violet) 14%,var(--surface2));border-color:color-mix(in srgb,var(--violet) 32%,var(--line))}
+.f[data-c="visual"] .ic svg{stroke:var(--violet)}
+.f[data-c="system"] .ic{background:color-mix(in srgb,var(--blue) 14%,var(--surface2));border-color:color-mix(in srgb,var(--blue) 32%,var(--line))}
+.f[data-c="system"] .ic svg{stroke:var(--blue)}
+.f[data-c="fun"] .ic{background:color-mix(in srgb,var(--cyan) 14%,var(--surface2));border-color:color-mix(in srgb,var(--cyan) 32%,var(--line))}
+.f[data-c="fun"] .ic svg{stroke:var(--cyan)}
+.f h3{display:flex;align-items:center;gap:8px}
+.f h3 em{font-style:normal;font:600 9.5px/1 var(--mono);letter-spacing:1px;color:var(--dim);
+  border:1px solid var(--line);padding:4px 6px;border-radius:999px;text-transform:uppercase}
+.f p{font-size:13.2px;color:var(--dim)}
+/* ============ ШАГИ / ТАБЛИЦЫ ============ */
+.steps{display:grid;gap:12px;counter-reset:s}
+.step{display:grid;grid-template-columns:38px 1fr;gap:14px;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r);padding:15px 16px}
+.step .num{counter-increment:s;width:38px;height:38px;border-radius:3px;display:grid;place-items:center;
+  font:700 14px var(--mono);color:#fff;background:linear-gradient(140deg,var(--red),var(--magenta))}
+.step .num::before{content:counter(s,decimal-leading-zero)}
+.step h3{margin-bottom:4px}
+.step p{font-size:13.4px;color:var(--dim)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:13.2px;min-width:520px}
+th{text-align:left;font:700 10.5px/1 var(--mono);letter-spacing:1.4px;text-transform:uppercase;
+  color:var(--dim);padding:12px 14px;border-bottom:1px solid var(--line);background:var(--surface2);position:sticky;top:0}
+td{padding:11px 14px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:color-mix(in srgb,var(--red) 5%,transparent)}
+td code{font:500 12.2px var(--mono);color:var(--cyan);white-space:nowrap}
+td.ret{font:500 11.5px var(--mono);color:var(--amber);white-space:nowrap}
+.tree{font:400 12.6px/1.95 var(--mono);color:var(--dim);white-space:pre;overflow:auto;padding:15px}
+.tree b{color:var(--txt);font-weight:600}
+.tree i{color:var(--red);font-style:normal}
+.tree u{color:var(--green);text-decoration:none}
+/* ============ TABS ============ */
+.tabs{display:flex;gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;width:max-content;margin-bottom:14px;background:var(--surface)}
+.tabs button{border:0;background:transparent;color:var(--dim);font:600 11.5px/1 var(--mono);
+  padding:10px 16px;cursor:pointer;transition:.18s;letter-spacing:.6px}
+.tabs button:hover{color:var(--txt);background:var(--surface2)}
+.tabs button.on{background:linear-gradient(135deg,var(--red),var(--magenta));color:#fff}
+.tabpane{display:none}
+.tabpane.on{display:block}
+/* ============ ROUTE (VB-Cable) ============ */
+.route{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px;
+  background:var(--bg2);border:1px solid var(--line);border-radius:var(--r)}
+.node{border:1px solid var(--line);background:var(--surface);border-radius:3px;padding:10px 13px;
+  font:600 11.5px var(--mono);text-align:center;min-width:112px}
+.node small{display:block;color:var(--dim);font-weight:400;font-size:10px;letter-spacing:.6px;margin-top:3px}
+.node.acc{border-color:var(--red);color:var(--red2)}
+.node.ok{border-color:var(--green);color:var(--green)}
+.node.info{border-color:var(--blue);color:var(--blue)}
+.arrow{color:var(--red);font:700 15px var(--mono)}
+/* ============ CONFIG BUILDER ============ */
+.builder{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}
+.ctrls{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ctrl-h{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);
+  background:var(--surface2);font:700 10.5px/1 var(--mono);letter-spacing:1.8px;text-transform:uppercase;color:var(--dim)}
+.ctrl-h .sp{margin-left:auto;display:flex;gap:6px}
+.mini{border:1px solid var(--line);background:var(--surface);color:var(--dim);font:600 10px/1 var(--mono);
+  padding:6px 9px;border-radius:3px;cursor:pointer;transition:.18s;letter-spacing:.6px}
+.mini:hover{color:var(--red2);border-color:var(--red)}
+.ctrl-body{padding:6px 14px 14px;max-height:none}
+.grp{border-top:1px solid var(--line);padding:13px 0 4px}
+.grp:first-child{border-top:0}
+.grp>h4{font:700 10px/1 var(--mono);letter-spacing:1.8px;text-transform:uppercase;color:var(--red);margin-bottom:11px}
+.row{display:grid;grid-template-columns:104px 1fr;gap:11px;align-items:center;margin-bottom:10px}
+.row>label{font:500 11.5px var(--mono);color:var(--dim)}
+.row.wide{grid-template-columns:1fr}
+.sw{display:flex;align-items:center;gap:9px;cursor:pointer;user-select:none}
+.sw input{position:absolute;opacity:0;width:0;height:0}
+.sw .track{width:38px;height:20px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);
+  position:relative;transition:.22s;flex:none}
+.sw .track::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;
+  background:var(--off);transition:.22s}
+.sw input:checked + .track{background:color-mix(in srgb,var(--red) 30%,var(--surface2));border-color:var(--red)}
+.sw input:checked + .track::after{transform:translateX(18px);background:var(--red);box-shadow:0 0 10px var(--red)}
+.sw input:focus-visible + .track{box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 25%,transparent)}
+.sw span.lbl{font:500 12px var(--mono);color:var(--txt)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;
+  background:linear-gradient(90deg,var(--red),var(--magenta))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;
+  background:var(--txt);border:2px solid var(--red);margin-top:-5px;transition:.15s;box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 40%,transparent)}
+input[type=range]:hover::-webkit-slider-thumb{box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 22%,transparent)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--red),var(--magenta))}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--txt);border:2px solid var(--red)}
+.slider{display:flex;align-items:center;gap:10px}
+.slider output{font:600 11.5px var(--mono);color:var(--amber);min-width:52px;text-align:right;flex:none}
+input[type=color]{width:100%;height:34px;padding:2px;border:1px solid var(--line);background:var(--bg2);border-radius:3px;cursor:pointer}
+.out{position:sticky;top:calc(var(--nav) + 18px);display:grid;gap:14px}
+.xhair{display:grid;place-items:center;background:
+  linear-gradient(135deg,color-mix(in srgb,var(--blue) 12%,var(--bg2)),color-mix(in srgb,var(--violet) 10%,var(--bg2)));
+  border:1px solid var(--line);border-radius:var(--r);padding:12px;position:relative;overflow:hidden}
+.xhair::before{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:22px 22px}
+#xcanvas{position:relative;width:220px;height:220px;max-width:100%;border-radius:2px}
+.xhair .tag{position:absolute;left:10px;top:9px;font:600 9.5px var(--mono);letter-spacing:1.4px;
+  text-transform:uppercase;color:var(--dim)}
+.json{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.json pre{margin:0;padding:14px;font:400 11.8px/1.7 var(--mono);max-height:340px;overflow:auto;color:var(--txt)}
+.jk{color:var(--blue)}.jv{color:var(--green)}.jn{color:var(--amber)}.jb{color:var(--magenta)}
+/* ============ FAQ ============ */
+.faq{display:grid;gap:9px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.q button{width:100%;display:flex;align-items:center;gap:12px;padding:15px 16px;background:transparent;
+  border:0;color:var(--txt);font:600 14px var(--sans);cursor:pointer;text-align:left;transition:.18s}
+.q button:hover{background:var(--surface2)}
+.q button .pm{margin-left:auto;width:20px;height:20px;flex:none;border:1px solid var(--line);border-radius:3px;
+  display:grid;place-items:center;color:var(--red);font:700 13px/1 var(--mono);transition:.25s}
+.q.open button .pm{transform:rotate(45deg);background:var(--red);color:#fff;border-color:var(--red)}
+.q .a{max-height:0;overflow:hidden;transition:max-height .34s cubic-bezier(.3,.8,.3,1)}
+.q .a>div{padding:0 16px 16px;color:var(--dim);font-size:13.6px}
+/* ============ FOOTER / TOAST / TOP ============ */
+footer{border-top:1px solid var(--line);background:var(--surface);padding:34px 0;margin-top:20px}
+.fgrid2{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.flinks{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
+.flinks a{font:600 12px var(--mono);color:var(--dim);text-decoration:none;transition:.18s}
 .flinks a:hover{color:var(--red)}
-@media(max-width:700px){.nav nav{display:none}}
+.disc{font-size:12.2px;color:var(--dim);max-width:74ch;margin-top:14px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,26px);z-index:80;opacity:0;
+  background:var(--surface);border:1px solid var(--green);color:var(--green);
+  font:600 12px var(--mono);padding:11px 18px;border-radius:3px;pointer-events:none;transition:.28s;box-shadow:var(--shadow)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#top{position:fixed;right:20px;bottom:22px;z-index:70;width:42px;height:42px;border-radius:3px;
+  border:1px solid var(--line);background:var(--surface);color:var(--red);cursor:pointer;
+  display:grid;place-items:center;opacity:0;pointer-events:none;transition:.25s}
+#top.show{opacity:1;pointer-events:auto}
+#top:hover{background:var(--red);color:#fff;border-color:var(--red)}
+#top svg{width:15px;height:15px}
+/* ============ АДАПТИВ ============ */
+@media(max-width:1080px){
+  nav.top{display:none}
+  .burger{display:flex}
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  .builder{grid-template-columns:1fr}
+  .out{position:static}
+}
+@media(max-width:820px){
+  .two,.three{grid-template-columns:1fr}
+  .stat-row{grid-template-columns:repeat(2,1fr)}
+  section{padding:56px 0}
+  .themes button{padding:7px 7px;font-size:10px}
+}
+@media(max-width:520px){
+  .wrap{width:min(1180px,100% - 26px)}
+  .brand{font-size:16px}
+  .row{grid-template-columns:1fr;gap:5px}
+  .row>label{font-size:10.5px;letter-spacing:.6px}
+  .stat-row{grid-template-columns:1fr}
+  .hd .right .btn{display:none}
+  .wordmark{letter-spacing:-2px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
 
-<header><div class="wrap nav">
-  <div class="brand">Anti<span>LOSE</span> · README</div>
-  <nav>
-    <a href="#features">возможности</a>
-    <a href="#install">установка</a>
-    <a href="#structure">файлы</a>
-    <a href="#scripts">скрипты</a>
-    <a href="#api">API</a>
-    <a href="#build">сборка</a>
-    <a href="#faq">faq</a>
-  </nav>
-  <div class="right">
-    <a class="btn" href="https://github.com/Dan1il-code/antilose.cheat.dan1il.team.github.io" target="_blank">GitHub</a>
-    <a class="btn" href="https://t.me/antilose_tg" target="_blank">TG</a>
-    <a class="btn" href="https://discord.gg/DFPu8rUNxr" target="_blank">DS</a>
-  </div>
-</div></header>
+<div class="bg-layer"><div class="aurora"><i></i><i></i><i></i></div><div class="gridlines"></div><div class="grain"></div></div>
+<canvas id="snow"></canvas>
 
-<div class="hero wrap">
-  <div class="badges">
-    <img src="https://img.shields.io/github/v/release/Dan1il-code/antilose.cheat.dan1il.team.github.io?color=ff2a2a&label=latest&style=for-the-badge" alt="release">
-    <img src="https://img.shields.io/github/downloads/Dan1il-code/antilose.cheat.dan1il.team.github.io/total?color=59c26f&style=for-the-badge" alt="downloads">
-    <img src="https://img.shields.io/badge/windows-10%2F11-0078d6?style=for-the-badge&logo=windows" alt="windows">
-    <img src="https://img.shields.io/badge/python-3.13-3776ab?style=for-the-badge&logo=python" alt="python">
+<header>
+  <div class="wrap hd">
+    <div class="brand"><span class="mark"><span>AL</span></span><b>anti<i>lose</i></b></div>
+    <nav class="top" id="topnav">
+      <a href="#overview">обзор</a>
+      <a href="#features">возможности</a>
+      <a href="#install">установка</a>
+      <a href="#fun">fun</a>
+      <a href="#tweek">tweek</a>
+      <a href="#scripts">скрипты</a>
+      <a href="#api">API</a>
+      <a href="#config">конфиг</a>
+      <a href="#build">сборка</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="right">
+      <div class="themes" id="themes">
+        <button data-t="dark" class="on">dark</button>
+        <button data-t="newyear">newyear</button>
+        <button data-t="frost">frost</button>
+      </div>
+      <a class="btn pri" href="https://github.com/Dan1il-code/antilose.cheat.dan1il.team.github.io/releases/latest/download/AntiLOSE.zip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M4 21h16"/></svg>
+        скачать
+      </a>
+      <button class="burger" id="burger" aria-label="меню">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
   </div>
-  <h1>Anti<em>LOSE</em></h1>
-  <p class="sub">Movement External Cheat for Counter-Strike 2. Один portable exe, без чтения памяти игры: bhop, snap-tap, auto-stop, конфиги и своя система скриптов и т. д.</p>
-  <a class="btn red" href="https://github.com/Dan1il-code/antilose.cheat.dan1il.team.github.io/releases/latest/download/AntiLOSE.zip">↓ Скачать AntiLOSE.zip</a>
+</header>
+<div class="progress" id="prog"></div>
+<div class="mobnav" id="mobnav">
+  <a href="#overview">обзор</a><a href="#features">возможности</a><a href="#install">установка</a>
+  <a href="#fun">fun</a><a href="#tweek">tweek</a><a href="#scripts">скрипты</a>
+  <a href="#api">API</a><a href="#config">конфиг</a><a href="#build">сборка</a><a href="#faq">FAQ</a>
 </div>
 
-<section id="overview"><div class="wrap">
-  <h2>Обзор</h2>
-  <p class="lead">AntiLOSE не читает и не пишет память игры, не трогает мышь и не целится — только автоматизирует клавиатурный ввод на уровне Windows. Распространяется одним .exe (Python ставить не нужно), со встроенной системой скриптов.</p>
-  <div class="note red">Проект создан в образовательных целях. Использование в матчмейкинге — на ваш страх и риск.</div>
-</div></section>
+<div class="shell">
 
-<section id="features"><div class="wrap">
-  <h2>Возмож<em>ности</em></h2>
-  <div class="grid g3">
-    <div class="card"><div class="k">bhop</div><p>4 режима: superfast / fast / standard / slow. Реальные тайминги в миллисекундах.</p></div>
-    <div class="card"><div class="k">snap-tap (SOCD)</div><p>При A+D или W+S активной остаётся только последняя нажатая клавиша.</p></div>
-    <div class="card"><div class="k">auto-stop</div><p>После отпускания wasd столько же удерживается противоположная клавиша (потолок 100 мс).</p></div>
-    <div class="card"><div class="k">configs</div><p>.alcfg профили в JSON — сохранение и загрузка настроек.</p></div>
-    <div class="card"><div class="k">scripts</div><p>Два типа: Lua (.allua, песочница) и Function (.py, полный Python 3.13).</p></div>
-    <div class="card"><div class="k">portable</div><p>Single-file PyInstaller; ресурсы меняются снаружи без пересборки.</p></div>
-    <div class="card"><div class="k">game-aware</div><p>Фичи и меню работают только пока CS2 в фокусе; авто-пауза на Alt-Tab.</p></div>
+<!-- ================= HERO ================= -->
+<section class="hero" id="overview">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">README · 1.1 BETA · external</span>
+        <div class="wordmark"><span class="a">Anti</span><span class="l">LOSE</span></div>
+        <p class="lead">Movement-external для Counter-Strike 2. Один portable&nbsp;exe. Генерирует ввод на уровне Windows и читает официальную телеметрию GSI — <b>без чтения памяти игры и без инжекта в процесс</b>.</p>
+        <div class="badges">
+          <span class="chip ok"><i class="dot"></i>online</span>
+          <span class="chip hot">windows 10 / 11</span>
+          <span class="chip info">python 3.13 x64</span>
+          <span class="chip warn">нужен админ</span>
+          <span class="chip">portable · без установки</span>
+        </div>
+        <div class="cta">
+          <a class="btn pri" href="https://github.com/Dan1il-code/antilose.cheat.dan1il.team.github.io/releases/latest/download/AntiLOSE.zip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M4 21h16"/></svg>
+            AntiLOSE.zip
+          </a>
+          <a class="btn" href="#install">как запустить</a>
+          <a class="btn" href="#config">собрать конфиг</a>
+        </div>
+        <div class="hero-meta">
+          <span>версия <b>1.1 BETA</b></span>
+          <span>профиль <b>%APPDATA%\.antilose</b></span>
+          <span>меню <b>INSERT</b></span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><i class="dot"></i>watermark · живое превью</div>
+        <div class="panel-b">
+          <div class="wm-demo" id="wm">
+            <span class="n">Anti</span><span class="l">LOSE</span>
+            <span class="sep">|</span><span class="v" id="wmNick">dan1il</span>
+            <span class="sep">|</span><span class="v" id="wmFps">204 fps</span>
+            <span class="sep">|</span><span class="v" id="wmMs">5 ms</span>
+            <span class="sep">|</span><span class="v" id="wmTime">00:00:00</span>
+          </div>
+          <div class="field">
+            <label for="nickIn">ник</label>
+            <input type="text" id="nickIn" value="dan1il" maxlength="24" spellcheck="false">
+          </div>
+          <p style="font-size:12.6px;color:var(--dim);margin-top:12px">
+            Рисуется только когда CS2 в фокусе, клик проходит сквозь. Ник сохраняется в
+            <code class="inl">%APPDATA%\.antilose\profile.json</code> и переживает пересборку.
+          </p>
+          <div class="note info" style="margin-top:12px;font-size:12.6px">
+            <b>ms</b> — обратная величина FPS, а не замер frametime. Реальный frametime снаружи даёт только PresentMon.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat reveal"><b>12</b><span>фич в меню</span></div>
+      <div class="stat reveal"><b>6</b><span>режимов bhop</span></div>
+      <div class="stat reveal"><b>40+</b><span>методов api</span></div>
+      <div class="stat reveal"><b>3</b><span>темы оформления</span></div>
+    </div>
+
+    <div class="two reveal" style="margin-top:34px">
+      <div class="card" style="padding:18px">
+        <h3 style="color:var(--green)">Что делает</h3>
+        <p style="font-size:13.6px">Синтезирует нажатия клавиш и мыши через <code class="inl">SendInput</code>, отслеживает физический ввод низкоуровневым хуком, рисует оверлеи поверх окна, принимает JSON от Game State Integration и меняет настройки Windows.</p>
+      </div>
+      <div class="card" style="padding:18px">
+        <h3 style="color:var(--red)">Чего не делает</h3>
+        <p style="font-size:13.6px">Не читает и не пишет память процесса, не инжектит DLL, не определяет позиции противников и не наводится на них. Аимбота, триггербота по пикселям и RCS здесь нет и не планируется.</p>
+      </div>
+    </div>
+
+    <div class="note danger reveal" style="margin-top:16px">
+      <b>Честно о риске.</b> Это автоматизация ввода, дающая преимущество в соревновательной игре. Использование в матчмейкинге может привести к блокировке аккаунта. Проект распространяется в образовательных целях, ответственность на пользователе.
+    </div>
   </div>
-  <div class="note">Snap-Tap и Auto-Stop взаимоисключающие: включение одного автоматически гасит другое — иначе они дёргают одни и те же клавиши.</div>
-</div></section>
+</section>
 
-<section id="install"><div class="wrap">
-  <h2>Устано<em>вка</em></h2>
-  <h3>Вариант 1 — готовый .exe (рекомендуется)</h3>
-  <ol class="steps">
-    <li>Скачай <b>AntiLOSE.zip</b> из <a href="https://github.com/Dan1il-code/antilose.cheat.dan1il.team.github.io/releases/latest" style="color:var(--red)">Releases</a>.</li>
-    <li>Распакуй в любую папку.</li>
-    <li>Запусти <b>AntiLOSE.exe</b> (лучше от имени администратора).</li>
-    <li>В лоадере нажми карточку <b>Counter-Strike 2</b> → <b>Load</b>.</li>
-    <li>Зайди в игру и жми <b>INSERT</b> — откроется меню.</li>
-  </ol>
-  <div class="note">Windows SmartScreen может ругаться на неподписанный exe: «Подробнее» → «Выполнить в любом случае». Антивирусы иногда дают ложное срабатывание на PyInstaller — это нормально.</div>
+<!-- ================= FEATURES ================= -->
+<section id="features">
+  <div class="wrap">
+    <span class="eyebrow">возможности</span>
+    <h2>Всё, что есть <em>в меню</em></h2>
+    <p class="sub">Тайминги задаются в миллисекундах, а не «на глаз». Фильтр по категориям — живой.</p>
 
-  <h3>Вариант 2 — запуск из исходников</h3>
-  <div class="codebox"><div class="top"><span>bash</span><button class="copy">copy</button></div>
-<pre># 1. Установи Python 3.13 x64 (галочка "Add to PATH")
-# 2. Поставь зависимости
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">все</button>
+      <button data-f="movement">movement</button>
+      <button data-f="input">input</button>
+      <button data-f="visual">visual</button>
+      <button data-f="system">system</button>
+      <button data-f="fun">fun</button>
+    </div>
+
+    <div class="fgrid" id="fgrid">
+      <div class="f reveal" data-c="movement"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16c2-6 8-6 10 0"/><path d="M12 4v5"/></svg></div>
+        <h3>bhop <em>6 режимов</em></h3><p>superfast / fast / standard / slow с фиксированными hold и gap, <b>stable</b> считает задержку от реального FPS через PresentMon, <b>custom</b> — от введённого FPS.</p></div>
+
+      <div class="f reveal" data-c="movement"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 7 4 12l4 5"/><path d="m16 7 4 5-4 5"/><path d="M12 5v14"/></svg></div>
+        <h3>snap-tap <em>SOCD</em></h3><p>При A+D или W+S активной остаётся последняя нажатая клавиша. Отпустил — противоположная вернулась. Взаимоисключимо с auto-stop.</p></div>
+
+      <div class="f reveal" data-c="movement"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M9 12h6"/></svg></div>
+        <h3>auto-stop <em>контр-стрейф</em></h3><p>Держал W 80&nbsp;мс — после отпускания 80&nbsp;мс жмётся S. Потолок 100&nbsp;мс, минимальный порог 20&nbsp;мс, чтобы не дёргать при тапах.</p></div>
+
+      <div class="f reveal" data-c="input"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/></svg></div>
+        <h3>auto-shoot <em>ЛКМ</em></h3><p>Держишь ЛКМ — клики спамятся сами. Физическое зажатие определяется хуком <code class="inl">WH_MOUSE_LL</code> с фильтром injected, поэтому не стреляет сам по себе.</p></div>
+
+      <div class="f reveal" data-c="input"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 5v3M12 16v3M5 12h3M16 12h3"/></svg></div>
+        <h3>auto-revolver <em>R8</em></h3><p>Триггер ЛКМ или ПКМ → очередь вторичным огнём. Активация always / toggle / hold с биндом. Гасит auto-shoot, чтобы кнопки не конфликтовали.</p></div>
+
+      <div class="f reveal" data-c="input"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h6l3-7 3 14 3-7h3"/></svg></div>
+        <h3>anti-hit <em>4 стороны</em></h3><p>По бинду дёргает камеру left / right / up / down и возвращает через кадр. Это движение взгляда, <b>не хитбокс-хак</b> — неуязвимости не даёт.</p></div>
+
+      <div class="f reveal" data-c="visual"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div>
+        <h3>crosshair <em>оверлей</em></h3><p>6 стилей, длина, толщина, зазор, точка, обводка, прозрачность, смещение X/Y. Живое превью в меню и клик сквозь оверлей.</p></div>
+
+      <div class="f reveal" data-c="visual"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M7 21h10"/></svg></div>
+        <h3>watermark</h3><p><b>AntiLOSE | ник | fps | ms | часы</b> в углу. Показывается только при фокусе CS2, полностью клик-сквозной.</p></div>
+
+      <div class="f reveal" data-c="visual"><div class="ic"><svg viewBox="0 0 24 24"><path d="m12 3 2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5Z"/></svg></div>
+        <h3>темы <em>newyear</em></h3><p>dark / newyear / frost. В новогодней — снег и мигающая гирлянда. Оба эффекта скрываются, когда меню закрыто, поверх игры ничего не рисуется.</p></div>
+
+      <div class="f reveal" data-c="system"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18V8M9 18V5M14 18v-8M19 18v-5"/></svg></div>
+        <h3>tweek <em>GSI</em></h3><p>bomb timer, kill say, kill sound, round alert, anti-AFK, FPS limit — на официальной телеметрии Valve, которая у тебя уже работает.</p></div>
+
+      <div class="f reveal" data-c="system"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg></div>
+        <h3>upscaler / FG</h3><p>Снижение разрешения стола с восстановлением при выходе и оверлейная интерполяция кадров оптическим потоком. FG требует numpy, cv2, pygame.</p></div>
+
+      <div class="f reveal" data-c="system"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+        <h3>конфиги и скрипты</h3><p><code class="inl">.alcfg</code> в JSON, автосохранение последнего запуска, вкладка scripts с Lua-песочницей и полноценными Python-модулями.</p></div>
+
+      <div class="f reveal" data-c="fun"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></div>
+        <h3>SoundPad</h3><p>Проигрывание wav / flac / ogg / mp3 в выбранное устройство. Папка звуков в профиле, громкость, стоп, мгновенный доступ к папке.</p></div>
+
+      <div class="f reveal" data-c="fun"><div class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+        <h3>Voice Changer</h3><p>Микрофон в реальном времени: deep, high, robot, radio, echo. Вывод в виртуальный кабель, чтобы слышали тиммейты.</p></div>
+
+      <div class="f reveal" data-c="system"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div>
+        <h3>Discord RPC</h3><p>«Browsing a loader…» в лоадере и «Playing CS2 with AntiLOSE External» после load. Выключен, пока не вписан Application ID.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INSTALL ================= -->
+<section id="install">
+  <div class="wrap">
+    <span class="eyebrow">установка</span>
+    <h2>Запуск за <em>четыре шага</em></h2>
+    <p class="sub">Python не нужен для готового exe. Для запуска из исходника — нужен Python 3.13 x64.</p>
+
+    <div class="two">
+      <div class="steps">
+        <div class="step reveal"><div class="num"></div><div><h3>Скачай и распакуй</h3><p><code class="inl">AntiLOSE.zip</code> с GitHub Releases в любую папку без кириллицы в пути. Папки <code class="inl">resources/</code>, <code class="inl">configs/</code>, <code class="inl">scripts/</code> создадутся сами.</p></div></div>
+        <div class="step reveal"><div class="num"></div><div><h3>Запусти от администратора</h3><p>ПКМ → «Запуск от имени администратора». Без прав не встанет мышиный хук, и auto-shoot / auto-revolver / anti-hit откажутся включаться.</p></div></div>
+        <div class="step reveal"><div class="num"></div><div><h3>Выбери игру и нажми load</h3><p>В лоадере: <b>CHEAT SELECTION → cs2</b>, затем кнопка <b>load</b>. Появится затемнение с логотипом и полосой загрузки.</p></div></div>
+        <div class="step reveal"><div class="num"></div><div><h3>Зайди в игру и жми INSERT</h3><p>Меню открывается только когда CS2 в фокусе. Клавишу можно переназначить в разделе «кнопка меню».</p></div></div>
+      </div>
+
+      <div style="display:grid;gap:14px;align-content:start">
+        <div class="code">
+          <div class="bar"><span class="lamps"><i></i><i></i><i></i></span>из исходника<button class="copy">copy</button></div>
+<pre><span class="tok-c"># обязательное</span>
 pip install keyboard psutil pillow
 
-# 3. Запусти
-python loader.py</pre></div>
+<span class="tok-c"># frame generation</span>
+pip install numpy opencv-python pygame
 
-  <h3>Вариант 3 — собрать свой .exe</h3>
-  <div class="codebox"><div class="top"><span>bat</span><button class="copy">copy</button></div>
-<pre>build.bat</pre></div>
-  <p class="lead">Скрипт сам установит зависимости, сделает logo.ico из resources/al.png, соберёт single-file exe, зашьёт ресурсы внутрь и упакует всё в dist/AntiLOSE.zip.</p>
-  <div class="codebox"><div class="top"><span>ручная команда PyInstaller</span><button class="copy">copy</button></div>
-<pre>python -m PyInstaller --onefile --noconsole --clean --noupx ^
-  --name AntiLOSE --icon=logo.ico ^
+<span class="tok-c"># fun: SoundPad + Voice Changer</span>
+pip install sounddevice soundfile numpy
+
+<span class="tok-c"># Discord Rich Presence</span>
+pip install pypresence
+
+<span class="tok-c"># SVG-иконки (иначе положи .png рядом)</span>
+pip install cairosvg
+
+python loader.py</pre>
+        </div>
+        <div class="code">
+          <div class="bar"><span class="lamps"><i></i><i></i><i></i></span>параметры запуска cs2<button class="copy">copy</button></div>
+<pre>-console -high -allow_third_party_software +engine_no_focus_sleep 0 -netconport 2121 -condebug</pre>
+        </div>
+        <div class="note"><b>Про <code class="inl">-netconport</code>.</b> В текущей CS2 он не поднимает TCP-консоль — <code class="inl">netstat</code> не показывает LISTENING у процесса игры. Оставь флаг, но kill say работает через cfg + exec, а не через сеть. Подробнее в разделе tweek.</div>
+      </div>
+    </div>
+
+    <div class="two reveal" style="margin-top:20px">
+      <div class="card" style="padding:0">
+        <div class="panel-h">структура файлов</div>
+<div class="tree">AntiLOSE/
+├── <b>AntiLOSE.exe</b>
+├── <i>resources/</i>
+│   ├── al.svg / al.png
+│   ├── cs2.svg / cs2.png
+│   ├── csgo.svg / csgo.png
+│   └── <u>_cache/</u>          <span class="tok-c"># рендеры svg</span>
+├── <i>configs/</i>
+│   ├── default.alcfg
+│   └── <u>_last.alcfg</u>      <span class="tok-c"># автосейв</span>
+├── <i>scripts/</i>
+│   ├── example.allua
+│   ├── example.py
+│   └── lib/
+└── antilose_err.log</div>
+      </div>
+      <div class="card" style="padding:0">
+        <div class="panel-h">профиль пользователя</div>
+<div class="tree">%APPDATA%\.antilose\
+├── <b>profile.json</b>     <span class="tok-c"># ник, игра, autostart</span>
+└── <i>sounds/</i>          <span class="tok-c"># файлы для SoundPad</span>
+
+<span class="tok-c"># ник и выбранная игра переживают</span>
+<span class="tok-c"># пересборку и перенос папки</span></div>
+        <div style="padding:0 16px 16px"><div class="note info" style="font-size:12.8px">Иконки: SVG имеет приоритет, только если рендерер реально работает. Иначе автоматически берётся PNG. Квадраты-заглушки «AL» / «CS2» означают, что нет ни того, ни другого.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FUN ================= -->
+<section id="fun">
+  <div class="wrap">
+    <span class="eyebrow">вкладка fun</span>
+    <h2>SoundPad и <em>Voice Changer</em></h2>
+    <p class="sub">Работают через виртуальный аудиокабель. Без него звук слышишь только ты — это маршрутизация Windows, а не ограничение кода.</p>
+
+    <div class="route reveal">
+      <div class="node acc">AntiLOSE<small>pad / voice</small></div>
+      <span class="arrow">→</span>
+      <div class="node info">CABLE Input<small>виртуальный выход</small></div>
+      <span class="arrow">→</span>
+      <div class="node ok">CABLE Output<small>виртуальный микрофон</small></div>
+      <span class="arrow">→</span>
+      <div class="node">CS2<small>голосовой чат</small></div>
+    </div>
+
+    <div class="two" style="margin-top:16px">
+      <div class="card" style="padding:0">
+        <div class="panel-h">soundpad</div>
+        <div class="panel-b">
+          <p style="font-size:13.4px;margin-bottom:12px">Кладёшь файлы в <code class="inl">%APPDATA%\.antilose\sounds</code>, жмёшь refresh, выбираешь устройство вывода и play. Громкость применяется и к pad, и к voice.</p>
+          <div class="tbl-wrap">
+            <table>
+              <tr><td>форматы</td><td style="text-align:right"><code>wav · flac · ogg · mp3</code></td></tr>
+              <tr><td>вывод по умолчанию</td><td style="text-align:right">системное устройство</td></tr>
+              <tr><td>для тиммейтов</td><td style="text-align:right"><code>CABLE Input</code></td></tr>
+              <tr><td>микрофон в CS2</td><td style="text-align:right"><code>CABLE Output</code></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="padding:0">
+        <div class="panel-h">пресеты voice changer</div>
+        <div class="tbl-wrap" style="border:0;border-radius:0">
+          <table>
+            <thead><tr><th>пресет</th><th>обработка</th><th>артефакты</th></tr></thead>
+            <tbody>
+              <tr><td><code>deep</code></td><td>высота ×0.78</td><td style="color:var(--amber)">возможны</td></tr>
+              <tr><td><code>high</code></td><td>высота ×1.32</td><td style="color:var(--amber)">возможны</td></tr>
+              <tr><td><code>robot</code></td><td>кольцевая модуляция 55&nbsp;Гц</td><td style="color:var(--green)">нет</td></tr>
+              <tr><td><code>radio</code></td><td>полоса + tanh-перегруз</td><td style="color:var(--green)">нет</td></tr>
+              <tr><td><code>echo</code></td><td>короткое эхо 0.35</td><td style="color:var(--green)">нет</td></tr>
+              <tr><td><code>off</code></td><td>сквозной сигнал</td><td style="color:var(--green)">нет</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="note reveal" style="margin-top:16px">
+      <b>Про deep / high.</b> Высота меняется блочным ресемплом без фазового вокодера — на длинной сессии возможны щелчки и дрейф задержки. Если нужен чистый результат, используй robot / radio / echo: они не трогают высоту. Драйвер: <a href="https://vb-audio.com/Cable/">VB-Audio Virtual Cable</a>.
+    </div>
+  </div>
+</section>
+
+<!-- ================= TWEEK ================= -->
+<section id="tweek">
+  <div class="wrap">
+    <span class="eyebrow">tweek · gsi</span>
+    <h2>Телеметрия вместо <em>чтения памяти</em></h2>
+    <p class="sub">CS2 сама отправляет JSON на localhost. Это официальный механизм Valve — тот же, что используют турнирные оверлеи.</p>
+
+    <div class="two">
+      <div style="display:grid;gap:14px;align-content:start">
+        <div class="code">
+          <div class="bar"><span class="lamps"><i></i><i></i><i></i></span>gamestate_integration_antilose.cfg<button class="copy">copy</button></div>
+<pre>"AntiLOSE"
+{
+    "uri"        "http://127.0.0.1:1337"
+    "timeout"    "5.0"
+    "buffer"     "0.0"
+    "throttle"   "0.0"
+    "heartbeat"  "10.0"
+    "data"
+    {
+        "provider"            "1"
+        "map"                 "1"
+        "round"               "1"
+        "bomb"                "1"
+        "player_id"           "1"
+        "player_state"        "1"
+        "player_match_stats"  "1"
+        "player_weapons"      "1"
+    }
+}</pre>
+        </div>
+        <div class="note info">Файл ставится автоматически в <code class="inl">…\game\csgo\cfg\</code> при первом включении tweek. После этого CS2 нужно перезапустить. <code class="inl">buffer 0</code> и <code class="inl">throttle 0</code> дают минимальную задержку пакета.</div>
+      </div>
+
+      <div style="display:grid;gap:14px;align-content:start">
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>функция</th><th>источник</th><th>точность</th></tr></thead>
+            <tbody>
+              <tr><td>bomb timer</td><td><code>round.bomb = planted</code></td><td style="color:var(--amber)">десятки мс</td></tr>
+              <tr><td>kill say / sound</td><td><code>match_stats.kills++</code></td><td style="color:var(--green)">событие</td></tr>
+              <tr><td>round alert</td><td><code>round.phase = live</code></td><td style="color:var(--green)">событие</td></tr>
+              <tr><td>hp / armor / money</td><td><code>player.state</code></td><td style="color:var(--green)">пакет</td></tr>
+              <tr><td>anti-AFK</td><td>микро-движение мыши</td><td style="color:var(--dim)">таймер</td></tr>
+              <tr><td>FPS limit</td><td>консоль / бинд</td><td style="color:var(--dim)">разово</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code">
+          <div class="bar"><span class="lamps"><i></i><i></i><i></i></span>antilose_say.cfg<button class="copy">copy</button></div>
+<pre><span class="tok-c">// пишется лоадером перед каждой отправкой</span>
+say gg wp</pre>
+        </div>
+        <div class="note">
+          <b>Как уходит kill say.</b> Лоадер пишет cfg, открывает консоль твоей клавишей, вставляет <code class="inl">exec antilose_say</code> через буфер обмена, Enter, закрывает консоль. Занимает ~0.12&nbsp;с. Если консоль не открылась — сообщение уходит прямо в чат клавишами. Символ <code class="inl">;</code> вырезается: в консоли он разделяет команды.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCRIPTS ================= -->
+<section id="scripts">
+  <div class="wrap">
+    <span class="eyebrow">скрипты</span>
+    <h2>Два формата, <em>один API</em></h2>
+    <p class="sub">Папка <code class="inl">scripts/</code> рядом с exe. Управление — вкладка scripts в меню.</p>
+
+    <div class="tabs" id="stabs">
+      <button class="on" data-p="lua">.allua · песочница</button>
+      <button data-p="py">.py · модуль</button>
+    </div>
+
+    <div class="tabpane on" id="pane-lua">
+      <div class="two">
+        <div class="code">
+          <div class="bar"><span class="lamps"><i></i><i></i><i></i></span>scripts/my_bhop.allua<button class="copy">copy</button></div>
+<pre><span class="tok-k">def</span> <span class="tok-f">on_load</span>(api):
+    api.log(<span class="tok-s">"lua script started"</span>)
+
+<span class="tok-k">def</span> <span class="tok-f">on_tick</span>(api):
+    <span class="tok-k">if</span> api.in_game <span class="tok-k">and</span> api.pressed(<span class="tok-s">"space"</span>):
+        api.bhop(<span class="tok-k">True</span>)
+    api.sleep(<span class="tok-n">0.02</span>)
+
+<span class="tok-k">def</span> <span class="tok-f">on_key</span>(api, key, down):
+    <span class="tok-k">if</span> down <span class="tok-k">and</span> key == <span class="tok-s">"f"</span>:
+        api.mode(<span class="tok-s">"fast"</span>)
+    <span class="tok-k">if</span> down <span class="tok-k">and</span> key == <span class="tok-s">"g"</span>:
+        api.bhop(<span class="tok-k">False</span>)
+
+<span class="tok-k">def</span> <span class="tok-f">on_unload</span>(api):
+    api.log(<span class="tok-s">"bye"</span>)</pre>
+        </div>
+        <div style="display:grid;gap:12px;align-content:start">
+          <div class="card" style="padding:16px"><h3>Хендлеры</h3><p style="font-size:13.4px"><code class="inl">on_load</code>, <code class="inl">on_tick</code>, <code class="inl">on_key(api, key, down)</code>, <code class="inl">on_unload</code>. Тик крутится в отдельном потоке с шагом 20&nbsp;мс.</p></div>
+          <div class="card" style="padding:16px"><h3>Что доступно</h3><p style="font-size:13.4px">Обычные <code class="inl">def</code>, но без импортов и файлов. В пространстве имён только <code class="inl">math</code>, объект <code class="inl">api</code> и безопасный набор встроенных функций.</p></div>
+          <div class="note">Песочница бытовая, не защита от вредоносного кода. Всё равно смотри, что запускаешь.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpane" id="pane-py">
+      <div class="two">
+        <div class="code">
+          <div class="bar"><span class="lamps"><i></i><i></i><i></i></span>scripts/my_auto.py<button class="copy">copy</button></div>
+<pre><span class="tok-k">import</span> time
+<span class="tok-k">import</span> random
+
+<span class="tok-k">def</span> <span class="tok-f">main</span>(api):
+    api.log(<span class="tok-s">"function script started"</span>)
+    <span class="tok-k">while</span> <span class="tok-k">not</span> api.should_stop():
+        <span class="tok-k">if</span> api.in_game:
+            api.bhop(<span class="tok-k">True</span>)
+            api.mode(random.choice([<span class="tok-s">"fast"</span>, <span class="tok-s">"standard"</span>]))
+        time.sleep(<span class="tok-n">0.5</span>)
+
+<span class="tok-k">def</span> <span class="tok-f">on_unload</span>(api):
+    api.bhop(<span class="tok-k">False</span>)
+    api.log(<span class="tok-s">"stopped"</span>)</pre>
+        </div>
+        <div style="display:grid;gap:12px;align-content:start">
+          <div class="card" style="padding:16px"><h3>Точка входа</h3><p style="font-size:13.4px"><code class="inl">main(api)</code> в отдельном потоке. Импорты разрешены: stdlib, keyboard, psutil, PIL и всё, что установлено в окружении.</p></div>
+          <div class="card" style="padding:16px"><h3>Свои модули</h3><p style="font-size:13.4px">Папка <code class="inl">scripts/lib/</code> добавляется в <code class="inl">sys.path</code> — можно раскладывать логику по файлам и импортировать.</p></div>
+          <div class="note danger">Function-скрипт выполняет <b>любой код с правами твоего ПК</b>. Запускай только то, что написал сам или проверил. Лоадер спросит подтверждение.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= API ================= -->
+<section id="api">
+  <div class="wrap">
+    <span class="eyebrow">api reference</span>
+    <h2>Объект <em>api</em></h2>
+    <p class="sub">Одинаков для обоих форматов. Поиск фильтрует таблицу на лету.</p>
+
+    <div class="field" style="margin:0 0 14px;max-width:420px">
+      <label for="apiq">поиск</label>
+      <input type="text" id="apiq" placeholder="bhop, crosshair, say…" spellcheck="false">
+      <span class="chip" id="apicount">40</span>
+    </div>
+
+    <div class="tbl-wrap">
+      <table id="apitable">
+        <thead><tr><th style="width:31%">метод</th><th style="width:12%">возврат</th><th>описание</th></tr></thead>
+        <tbody>
+<tr><td><code>api.log(*text)</code></td><td class="ret">—</td><td>Текст в статусе скрипта в меню.</td></tr>
+<tr><td><code>api.sleep(sec)</code></td><td class="ret">—</td><td>Пауза в секундах, интерфейс не блокирует.</td></tr>
+<tr><td><code>api.should_stop()</code></td><td class="ret">bool</td><td>True после нажатия stop. Проверяй в цикле.</td></tr>
+<tr><td><code>api.in_game</code></td><td class="ret">bool</td><td>CS2 запущен и в фокусе.</td></tr>
+<tr><td><code>api.menu_open</code></td><td class="ret">bool</td><td>Открыто ли меню.</td></tr>
+<tr><td><code>api.menu_key()</code></td><td class="ret">str</td><td>Текущая клавиша меню.</td></tr>
+<tr><td><code>api.pressed(key)</code></td><td class="ret">bool</td><td>Физически зажата клавиша, без наших инъекций.</td></tr>
+<tr><td><code>api.lmb()</code></td><td class="ret">bool</td><td>Физически зажата левая кнопка мыши.</td></tr>
+<tr><td><code>api.press(key, ms=30)</code></td><td class="ret">—</td><td>Нажать и отпустить через ms.</td></tr>
+<tr><td><code>api.hold(key)</code></td><td class="ret">—</td><td>Зажать клавишу.</td></tr>
+<tr><td><code>api.release(key)</code></td><td class="ret">—</td><td>Отпустить клавишу.</td></tr>
+<tr><td><code>api.bhop(on=None)</code></td><td class="ret">bool</td><td>Без аргумента — состояние, с аргументом — вкл/выкл.</td></tr>
+<tr><td><code>api.snaptap(on=None)</code></td><td class="ret">bool</td><td>То же для snap-tap.</td></tr>
+<tr><td><code>api.autostop(on=None)</code></td><td class="ret">bool</td><td>То же для auto-stop.</td></tr>
+<tr><td><code>api.autoshoot(on, ms)</code></td><td class="ret">bool</td><td>Спам ЛКМ с паузой 8…500 мс.</td></tr>
+<tr><td><code>api.autorevolver(on, ms)</code></td><td class="ret">bool</td><td>Очередь вторичным огнём, 20…600 мс.</td></tr>
+<tr><td><code>api.antihit(on, **kw)</code></td><td class="ret">bool</td><td>kw: mode, dir, px, interval, key.</td></tr>
+<tr><td><code>api.antihit_active(on)</code></td><td class="ret">bool</td><td>Принудительно включить/снять дёрг.</td></tr>
+<tr><td><code>api.mode(name=None)</code></td><td class="ret">str/bool</td><td>superfast, fast, standard, slow, stable, custom.</td></tr>
+<tr><td><code>api.modes()</code></td><td class="ret">list</td><td>Список режимов bhop.</td></tr>
+<tr><td><code>api.bhop_fps(n=None)</code></td><td class="ret">int/bool</td><td>FPS для режима custom, 20…1000.</td></tr>
+<tr><td><code>api.cs2_fps()</code></td><td class="ret">float</td><td>Измеренный FPS или частота монитора.</td></tr>
+<tr><td><code>api.fps_source()</code></td><td class="ret">str</td><td><code>presentmon</code> или <code>hz</code>.</td></tr>
+<tr><td><code>api.jumps()</code></td><td class="ret">int</td><td>Счётчик прыжков bhop.</td></tr>
+<tr><td><code>api.crosshair(on, **kw)</code></td><td class="ret">dict</td><td>style, size, thick, gap, dot, color, alpha, ox, oy.</td></tr>
+<tr><td><code>api.dock(where)</code></td><td class="ret">str/bool</td><td>top / bottom / left / right.</td></tr>
+<tr><td><code>api.theme(name)</code></td><td class="ret">str/bool</td><td>dark / newyear / frost.</td></tr>
+<tr><td><code>api.fg(on=None)</code></td><td class="ret">bool</td><td>Frame generation.</td></tr>
+<tr><td><code>api.fg_mode(name)</code></td><td class="ret">bool</td><td>x2…x6 или custom.</td></tr>
+<tr><td><code>api.upscaler(on=None)</code></td><td class="ret">bool</td><td>Снижение разрешения стола.</td></tr>
+<tr><td><code>api.ups_mode(name)</code></td><td class="ret">bool</td><td>75% / 66% / 50% / custom.</td></tr>
+<tr><td><code>api.tweek(on=None)</code></td><td class="ret">bool</td><td>Включить GSI-подсистему.</td></tr>
+<tr><td><code>api.tweek_cmd(*c)</code></td><td class="ret">bool</td><td>Команды в консоль, если соединение есть.</td></tr>
+<tr><td><code>api.say(text)</code></td><td class="ret">bool</td><td>Сообщение в чат: cfg + exec, иначе клавишами.</td></tr>
+<tr><td><code>api.bomb_left()</code></td><td class="ret">float</td><td>Секунд до взрыва по GSI.</td></tr>
+<tr><td><code>api.knife_switch()</code></td><td class="ret">bool</td><td>Смена руки ножа.</td></tr>
+<tr><td><code>api.bomb_drop()</code></td><td class="ret">bool</td><td>Выбросить бомбу.</td></tr>
+<tr><td><code>api.long_jump()</code></td><td class="ret">bool</td><td>Crouch-jump с таймингом.</td></tr>
+<tr><td><code>api.jumpthrow()</code></td><td class="ret">bool</td><td>Прыжок + отпускание ЛКМ.</td></tr>
+<tr><td><code>api.soundpad(name)</code></td><td class="ret">bool/list</td><td>Без аргумента — список файлов, с аргументом — play.</td></tr>
+<tr><td><code>api.voice(on, preset)</code></td><td class="ret">bool</td><td>Voice Changer: deep, high, robot, radio, echo, off.</td></tr>
+<tr><td><code>api.nick / api.version</code></td><td class="ret">str</td><td>Ник из профиля и версия билда.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p id="apiempty" style="display:none;color:var(--dim);margin-top:12px;font-size:13.4px">Ничего не найдено — попробуй другой запрос.</p>
+  </div>
+</section>
+
+<!-- ================= CONFIG BUILDER ================= -->
+<section id="config">
+  <div class="wrap">
+    <span class="eyebrow">конфиг · интерактивно</span>
+    <h2>Собери <em>.alcfg</em> прямо здесь</h2>
+    <p class="sub">Всё применяется мгновенно: прицел перерисовывается, JSON обновляется. Скачай файл и положи в <code class="inl">configs/</code> рядом с exe.</p>
+
+    <div class="builder">
+      <div class="ctrls">
+        <div class="ctrl-h">параметры
+          <span class="sp">
+            <button class="mini" id="cReset">reset</button>
+            <button class="mini" id="cRand">random</button>
+          </span>
+        </div>
+        <div class="ctrl-body">
+
+          <div class="grp"><h4>профиль</h4>
+            <div class="row"><label for="cNick">ник</label><input type="text" id="cNick" value="dan1il" maxlength="24" spellcheck="false"></div>
+            <div class="row"><label for="cKey">кнопка меню</label>
+              <select id="cKey"><option>insert</option><option>home</option><option>end</option><option>f1</option><option>f2</option><option>delete</option><option>right shift</option></select></div>
+            <div class="row"><label for="cTheme">тема</label>
+              <select id="cTheme"><option>dark</option><option>newyear</option><option>frost</option></select></div>
+            <div class="row"><label for="cDock">панель</label>
+              <select id="cDock"><option>top</option><option>bottom</option><option>left</option><option>right</option></select></div>
+          </div>
+
+          <div class="grp"><h4>movement</h4>
+            <div class="row"><label>bhop</label><label class="sw"><input type="checkbox" id="cBhop" checked><span class="track"></span><span class="lbl">включён</span></label></div>
+            <div class="row"><label for="cMode">режим</label>
+              <select id="cMode"><option>superfast</option><option>fast</option><option selected>standard</option><option>slow</option><option>stable</option><option>custom</option></select></div>
+            <div class="row"><label for="cFps">custom fps</label><div class="slider"><input type="range" id="cFps" min="20" max="1000" step="1" value="144"><output id="oFps">144</output></div></div>
+            <div class="row"><label>snap-tap</label><label class="sw"><input type="checkbox" id="cSnap"><span class="track"></span><span class="lbl">SOCD</span></label></div>
+            <div class="row"><label>auto-stop</label><label class="sw"><input type="checkbox" id="cStop" checked><span class="track"></span><span class="lbl">контр-стрейф</span></label></div>
+            <div class="row"><label for="cCap">потолок</label><div class="slider"><input type="range" id="cCap" min="20" max="100" step="5" value="100"><output id="oCap">100 ms</output></div></div>
+          </div>
+
+          <div class="grp"><h4>input</h4>
+            <div class="row"><label>auto-shoot</label><label class="sw"><input type="checkbox" id="cAs"><span class="track"></span><span class="lbl">спам ЛКМ</span></label></div>
+            <div class="row"><label for="cAsMs">пауза</label><div class="slider"><input type="range" id="cAsMs" min="8" max="500" step="1" value="30"><output id="oAsMs">30 ms</output></div></div>
+            <div class="row"><label>revolver</label><label class="sw"><input type="checkbox" id="cAr"><span class="track"></span><span class="lbl">очередь R8</span></label></div>
+            <div class="row"><label for="cArTrig">триггер</label><select id="cArTrig"><option>lmb</option><option>rmb</option></select></div>
+            <div class="row"><label for="cArArm">активация</label><select id="cArArm"><option>always</option><option>toggle</option><option selected>hold</option></select></div>
+            <div class="row"><label for="cArMs">пауза</label><div class="slider"><input type="range" id="cArMs" min="20" max="600" step="5" value="150"><output id="oArMs">150 ms</output></div></div>
+            <div class="row"><label>anti-hit</label><label class="sw"><input type="checkbox" id="cAh"><span class="track"></span><span class="lbl">дёрг камеры</span></label></div>
+            <div class="row"><label for="cAhDir">сторона</label><select id="cAhDir"><option>left</option><option selected>right</option><option>up</option><option>down</option></select></div>
+            <div class="row"><label for="cAhMode">режим</label><select id="cAhMode"><option selected>toggle</option><option>hold</option></select></div>
+            <div class="row"><label for="cAhPx">поворот</label><div class="slider"><input type="range" id="cAhPx" min="50" max="4000" step="50" value="1200"><output id="oAhPx">1200 px</output></div></div>
+            <div class="row"><label for="cAhInt">интервал</label><div class="slider"><input type="range" id="cAhInt" min="1" max="2000" step="1" value="120"><output id="oAhInt">120 ms</output></div></div>
+          </div>
+
+          <div class="grp"><h4>crosshair</h4>
+            <div class="row"><label>оверлей</label><label class="sw"><input type="checkbox" id="cXon" checked><span class="track"></span><span class="lbl">показывать</span></label></div>
+            <div class="row"><label for="cXstyle">стиль</label>
+              <select id="cXstyle"><option>cross</option><option>dot</option><option>cross+dot</option><option>t-shape</option><option>circle</option><option>circle+dot</option></select></div>
+            <div class="row"><label for="cXcol">цвет</label><input type="color" id="cXcol" value="#00ff66"></div>
+            <div class="row"><label for="cXsize">длина</label><div class="slider"><input type="range" id="cXsize" min="1" max="60" value="8"><output id="oXsize">8</output></div></div>
+            <div class="row"><label for="cXthick">толщина</label><div class="slider"><input type="range" id="cXthick" min="1" max="10" value="2"><output id="oXthick">2</output></div></div>
+            <div class="row"><label for="cXgap">зазор</label><div class="slider"><input type="range" id="cXgap" min="0" max="40" value="4"><output id="oXgap">4</output></div></div>
+            <div class="row"><label for="cXdot">точка</label><div class="slider"><input type="range" id="cXdot" min="0" max="10" value="2"><output id="oXdot">2</output></div></div>
+            <div class="row"><label for="cXalpha">прозрачность</label><div class="slider"><input type="range" id="cXalpha" min="10" max="100" value="100"><output id="oXalpha">100%</output></div></div>
+            <div class="row"><label>обводка</label><label class="sw"><input type="checkbox" id="cXout" checked><span class="track"></span><span class="lbl">чёрный контур</span></label></div>
+          </div>
+
+          <div class="grp"><h4>система</h4>
+            <div class="row"><label>tweek</label><label class="sw"><input type="checkbox" id="cTw" checked><span class="track"></span><span class="lbl">GSI</span></label></div>
+            <div class="row"><label>kill say</label><label class="sw"><input type="checkbox" id="cKs"><span class="track"></span><span class="lbl">сообщение после килла</span></label></div>
+            <div class="row"><label for="cKt">текст</label><input type="text" id="cKt" value="antilose" maxlength="120" spellcheck="false"></div>
+            <div class="row"><label>upscaler</label><label class="sw"><input type="checkbox" id="cUps"><span class="track"></span><span class="lbl">снижать разрешение</span></label></div>
+            <div class="row"><label>frame gen</label><label class="sw"><input type="checkbox" id="cFg"><span class="track"></span><span class="lbl">интерполяция</span></label></div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="out">
+        <div class="xhair"><span class="tag">превью прицела</span><canvas id="xcanvas" width="220" height="220"></canvas></div>
+        <div class="json">
+          <div class="code" style="border:0;border-radius:0">
+            <div class="bar"><span class="lamps"><i></i><i></i><i></i></span><span id="cfgName">dan1il.alcfg</span>
+              <button class="copy" id="cfgCopy">copy</button>
+              <button class="copy" id="cfgDl" style="margin-left:6px">download</button>
+            </div>
+            <pre id="cfgOut"></pre>
+          </div>
+        </div>
+        <div class="note info" style="font-size:12.6px">Файл кладётся в <code class="inl">configs/</code>. Загрузка — вкладка configs → выбери имя → load. Скрипты из конфига не стартуют автоматически.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BUILD ================= -->
+<section id="build">
+  <div class="wrap">
+    <span class="eyebrow">сборка</span>
+    <h2>Собрать <em>свой exe</em></h2>
+    <p class="sub">PyInstaller, onefile, без консоли. Опциональные пакеты подключаются условно — сборка не падает, если их нет.</p>
+
+    <div class="two">
+      <div class="code">
+        <div class="bar"><span class="lamps"><i></i><i></i><i></i></span>сборка вручную<button class="copy">copy</button></div>
+<pre>pip install pyinstaller keyboard psutil pillow
+pip install numpy opencv-python pygame pypresence
+
+python -m PyInstaller --onefile --noconsole --clean --noupx ^
+  --name AntiLOSE ^
+  --icon=logo.ico ^
   --add-data "logo.ico;." ^
   --add-data "resources;resources" ^
   --hidden-import=PIL._tkinter_finder ^
-  loader.py</pre></div>
-  <div class="note">Для автоповышения прав при каждом запуске добавь флаг --uac-admin.</div>
-</div></section>
-
-<section id="structure"><div class="wrap">
-  <h2>Структура <em>файлов</em></h2>
-  <div class="codebox"><div class="top"><span>tree</span><button class="copy">copy</button></div>
-<pre>AntiLOSE/
-├── AntiLOSE.exe            # основной exe
-├── resources/
-│   ├── al.png              # 256×256 (логотип, можно заменить)
-│   └── cs2.png             # 256×256 (иконка игры, можно заменить)
-├── configs/
-│   └── default.alcfg       # сохранённые профили (JSON)
-├── scripts/
-│   ├── example.allua       # Lua-скрипт
-│   ├── example.py          # Function-скрипт (Python 3.13)
-│   └── lib/                # свои модули для скриптов
-└── antilose_err.log        # лог ошибок</pre></div>
-  <p class="lead">Папки создаются автоматически рядом с exe. Внешние resources/ имеют приоритет над зашитыми — логотип меняется без пересборки.</p>
-</div></section>
-
-<section id="scripts"><div class="wrap">
-  <h2>Система <em>скриптов</em></h2>
-  <p class="lead">Папка scripts/ рядом с exe. Управление: меню → вкладка scripts.</p>
-
-  <h3>1. Lua-скрипт (.allua)</h3>
-  <p class="lead">Событийный, в песочнице. Пишешь обычные Python-функции def, но без импортов и доступа к файлам. Доступны math и объект api.</p>
-  <div class="codebox"><div class="top"><span>scripts/my_bhop.allua</span><button class="copy">copy</button></div>
-<pre>def on_load(api):
-    api.log("lua script started")
-
-def on_tick(api):
-    if api.in_game and api.pressed("space"):
-        api.bhop(True)
-    api.sleep(0.02)
-
-def on_key(api, key, down):
-    if down and key == "f":
-        api.mode("fast")
-    if down and key == "g":
-        api.bhop(False)
-
-def on_unload(api):
-    api.log("bye")</pre></div>
-  <p class="lead">Хендлеры: on_load(api), on_tick(api), on_key(api, key, down), on_unload(api).</p>
-  <div class="note">Песочница бытовая, не защита от вредоносного кода. Всё равно смотри, что запускаешь.</div>
-
-  <h3>2. Function-скрипт (.py)</h3>
-  <p class="lead">Полноценный модуль Python 3.13. Точка входа — main(api), работает в отдельном потоке. Импорты разрешены (stdlib + keyboard, psutil, PIL).</p>
-  <div class="codebox"><div class="top"><span>scripts/my_auto.py</span><button class="copy">copy</button></div>
-<pre>import time
-import random
-
-def main(api):
-    api.log("function script started")
-    while not api.should_stop():
-        if api.in_game:
-            api.bhop(True)
-            api.mode(random.choice(["fast", "standard"]))
-        time.sleep(0.5)
-
-def on_unload(api):
-    api.bhop(False)
-    api.log("stopped")</pre></div>
-  <div class="note red">Function-скрипт выполняет любой код с правами твоего ПК. Запускай только то, что написал сам или проверил. Лоадер спросит подтверждение.</div>
-  <div class="note green">Нужен свой модуль? Положи чистый .py в scripts/lib/ — эта папка добавлена в путь импорта.</div>
-</div></section>
-
-<section id="api"><div class="wrap">
-  <h2>API объекта <em>api</em></h2>
-  <p class="lead">Один и тот же объект передаётся в оба типа скриптов.</p>
-  <div class="tblwrap"><table>
-    <tr><th>метод</th><th>возврат</th><th>описание</th></tr>
-    <tr><td class="mono">api.log(*text)</td><td class="mono">—</td><td>Текст в статусе скрипта в меню.</td></tr>
-    <tr><td class="mono">api.sleep(sec)</td><td class="mono">—</td><td>Пауза в секундах, интерфейс не блокирует.</td></tr>
-    <tr><td class="mono">api.should_stop()</td><td class="mono">bool</td><td>True, когда нажали Stop. Проверяй в цикле.</td></tr>
-    <tr><td class="mono">api.in_game</td><td class="mono">bool</td><td>CS2 запущен и в фокусе.</td></tr>
-    <tr><td class="mono">api.menu_open</td><td class="mono">bool</td><td>Открыто ли меню чита.</td></tr>
-    <tr><td class="mono">api.menu_key()</td><td class="mono">str</td><td>Текущая клавиша меню.</td></tr>
-    <tr><td class="mono">api.bhop(on=None)</td><td class="mono">bool</td><td>Без аргумента — состояние, с аргументом — вкл/выкл.</td></tr>
-    <tr><td class="mono">api.snaptap(on=None)</td><td class="mono">bool</td><td>То же для snap-tap.</td></tr>
-    <tr><td class="mono">api.autostop(on=None)</td><td class="mono">bool</td><td>То же для auto-stop.</td></tr>
-    <tr><td class="mono">api.mode(name=None)</td><td class="mono">str/bool</td><td>superfast, fast, standard, slow.</td></tr>
-    <tr><td class="mono">api.modes()</td><td class="mono">list</td><td>Список доступных режимов.</td></tr>
-    <tr><td class="mono">api.pressed(key)</td><td class="mono">bool</td><td>Физически зажата клавиша (без наших нажатий).</td></tr>
-    <tr><td class="mono">api.press(key, ms=30)</td><td class="mono">—</td><td>Нажать и отпустить через ms миллисекунд.</td></tr>
-    <tr><td class="mono">api.hold(key) / api.release(key)</td><td class="mono">—</td><td>Зажать / отпустить вручную.</td></tr>
-    <tr><td class="mono">api.nick / api.version</td><td class="mono">str</td><td>Ник из лоадера и версия билда.</td></tr>
-  </table></div>
-</div></section>
-
-<section id="configs"><div class="wrap">
-  <h2>Конфиги <em>.alcfg</em></h2>
-  <p class="lead">Хранятся в configs/ в формате JSON. Пример структуры:</p>
-  <div class="codebox"><div class="top"><span>configs/default.alcfg</span><button class="copy">copy</button></div>
-<pre>{
-  "version": "1.0 BETA",
-  "bhop": true,
-  "mode": "fast",
-  "snaptap": false,
-  "autostop": true,
-  "autostop_cap_ms": 100,
-  "menu_key": "insert",
-  "nickname": "dan1il",
-  "scripts": ["example.allua"]
-}</pre></div>
-  <div class="note">Список скриптов в конфиге — справочный: при загрузке конфига скрипты не стартуют автоматически, их запускаешь вручную.</div>
-</div></section>
-
-<section id="build"><div class="wrap">
-  <h2>Сбор<em>ка</em></h2>
-  <p class="lead">Что делает build.bat:</p>
-  <ol class="steps">
-    <li>Ставит <b>keyboard, psutil, pillow, pyinstaller</b>.</li>
-    <li>Генерирует <b>logo.ico</b> из resources/al.png (если нет).</li>
-    <li>Чистит build/, dist/, старый .spec.</li>
-    <li>Собирает <b>onefile + noconsole</b>, зашивает resources/ внутрь.</li>
-    <li>Кладёт внешние resources/, configs/, scripts/ рядом и пакует <b>dist/AntiLOSE.zip</b>.</li>
-  </ol>
-  <p class="lead">Результат: dist/AntiLOSE.zip — именно его публикуй в Releases.</p>
-</div></section>
-
-<section id="faq"><div class="wrap">
-  <h2>FAQ / <em>troubleshooting</em></h2>
-  <div class="tblwrap"><table>
-    <tr><th>проблема</th><th>решение</th></tr>
-    <tr><td>Меню не открывается на INSERT</td><td>CS2 должен быть в фокусе. Смотри статус в меню — там написано, почему фича на паузе.</td></tr>
-    <tr><td>BHop / Snap-Tap / Auto-Stop не реагируют</td><td>Запусти AntiLOSE.exe от имени администратора — у CS2 могут быть права выше.</td></tr>
-    <tr><td>SmartScreen блокирует exe</td><td>«Подробнее» → «Выполнить в любом случае».</td></tr>
-    <tr><td>Антивирус удаляет exe</td><td>Добавь папку в исключения — PyInstaller-бинари часто дают ложные срабатывания.</td></tr>
-    <tr><td>BHop пропускает прыжки в superfast</td><td>Это ограничение регистрации нажатий игрой; переключись на fast.</td></tr>
-    <tr><td>resources/al.png не грузится</td><td>Положи al.png (256×256) в папку resources/ рядом с exe.</td></tr>
-    <tr><td>Строка keys: в меню показывает «-»</td><td>Хук не ловит ввод — запусти от администратора.</td></tr>
-  </table></div>
-</div></section>
-
-<section><div class="wrap">
-  <h2>Disclaimer</h2>
-  <p class="lead">Проект предоставляется исключительно в образовательных и исследовательских целях. Автор не несёт ответственности за неправомерное использование, блокировки аккаунтов или любой ущерб. Чит не читает и не пишет память игры, не хукает процесс и не взаимодействует с мышью — только генерирует клавиатурный ввод на уровне ОС.</p>
-</div></section>
-
-<footer><div class="wrap frow">
-  <div>AntiLOSE © 2026 · movement external · by dan1il</div>
-  <div class="flinks">
-    <a href="https://github.com/Dan1il-code/antilose.cheat.dan1il.team.github.io" target="_blank">github</a>
-    <a href="https://github.com/Dan1il-code/antilose.cheat.dan1il.team.github.io/releases" target="_blank">releases</a>
-    <a href="https://t.me/antilose_tg" target="_blank">telegram</a>
-    <a href="https://discord.gg/DFPu8rUNxr" target="_blank">discord</a>
+  --hidden-import=pypresence ^
+  --collect-submodules pypresence ^
+  loader.py</pre>
+      </div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>флаг</th><th>зачем</th></tr></thead>
+            <tbody>
+              <tr><td><code>--uac-admin</code></td><td>запрос прав админа при каждом запуске</td></tr>
+              <tr><td><code>--collect-all cairosvg</code></td><td>SVG-иконки внутри exe</td></tr>
+              <tr><td><code>--collect-submodules pypresence</code></td><td>Discord RPC не отвалится в сборке</td></tr>
+              <tr><td><code>--add-data resources</code></td><td>иконки зашиты, внешние имеют приоритет</td></tr>
+              <tr><td><code>--noupx</code></td><td>меньше ложных срабатываний антивируса</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">SmartScreen ругается на неподписанный exe: «Подробнее» → «Выполнить в любом случае». Антивирусы иногда дают ложное срабатывание на PyInstaller — это ожидаемо.</div>
+        <div class="note info">Для fun-вкладки добавь <code class="inl">--collect-all sounddevice --collect-all soundfile</code>, иначе аудио не заведётся в собранном exe.</div>
+      </div>
+    </div>
   </div>
-</div></footer>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap">
+    <span class="eyebrow">faq</span>
+    <h2>Частые <em>вопросы</em></h2>
+    <p class="sub">Ответы на то, что реально ломается.</p>
+
+    <div class="faq" id="faq">
+      <div class="q"><button>Нужен ли запуск от администратора?<span class="pm">+</span></button><div class="a"><div>Да, для мышиных фич. Auto-shoot, auto-revolver и anti-hit используют низкоуровневый хук <code class="inl">WH_MOUSE_LL</code>, который без прав не устанавливается. Клавиатурные фичи обычно работают и без админа, но хук ввода может не видеть игру.</div></div></div>
+      <div class="q"><button>Читает ли AntiLOSE память игры?<span class="pm">+</span></button><div class="a"><div>Нет. Ни чтения, ни записи памяти процесса, ни инжекта DLL. Только синтез ввода на уровне Windows, оверлейные окна поверх и приём JSON от официального GSI, который игра отправляет сама.</div></div></div>
+      <div class="q"><button>netcon не подключается, что делать?<span class="pm">+</span></button><div class="a"><div>В текущей CS2 флаг <code class="inl">-netconport</code> не поднимает TCP-сервер: в <code class="inl">netstat</code> у процесса игры нет ни одной строки LISTENING. Это ограничение игры. Поэтому kill say отправляется через cfg + <code class="inl">exec</code> в консоли, а не по сети. GSI при этом работает независимо.</div></div></div>
+      <div class="q"><button>Вместо иконок квадраты «AL» и «CS2»<span class="pm">+</span></button><div class="a"><div>Значит нет ни рабочего SVG-рендерера, ни PNG. Положи <code class="inl">al.png</code>, <code class="inl">cs2.png</code>, <code class="inl">csgo.png</code> в <code class="inl">resources/</code>, либо поставь <code class="inl">pip install cairosvg</code>. Ошибка <code class="inl">rlPyCairo</code> означает, что svglib установлен, но у reportlab нет бэкенда отрисовки — тогда просто используй PNG.</div></div></div>
+      <div class="q"><button>Anti-hit up/down уводит прицел<span class="pm">+</span></button><div class="a"><div>Yaw крутится по кругу и возвращается точно, а pitch в CS2 зажат на ±89°. Большой вертикальный флик упирается в потолок, и возврат не восстанавливает исходный угол. Поэтому для up/down действует лимит 1200&nbsp;px — он показывается в статусе.</div></div></div>
+      <div class="q"><button>Auto-shoot стреляет, когда кнопка не зажата<span class="pm">+</span></button><div class="a"><div>Так было в старой версии: цикл определял зажатие через <code class="inl">GetAsyncKeyState</code>, который не различает наши инъекции и палец. Сейчас физическое состояние берётся из хука с фильтром <code class="inl">LLMHF_INJECTED</code>, плюс страховка по реальному отпусканию. Обнови файл.</div></div></div>
+      <div class="q"><b></b><button>Тиммейты не слышат SoundPad и Voice Changer<span class="pm">+</span></button><div class="a"><div>Нужен <a href="https://vb-audio.com/Cable/">VB-Audio Virtual Cable</a>. В лоадере выбери вывод <code class="inl">CABLE Input</code>, а в настройках CS2 микрофон — <code class="inl">CABLE Output</code>. Без кабеля звук идёт только в твои наушники.</div></div></div>
+      <div class="q"><button>Discord не показывает активность<span class="pm">+</span></button><div class="a"><div>Пока <code class="inl">DISCORD_CLIENT_ID</code> состоит из нулей, RPC выключен. Создай приложение на портале разработчиков, впиши Application ID, загрузи картинку с ключом <code class="inl">logo</code> в Rich Presence → Art Assets и включи «Activity Status» в настройках приватности Discord.</div></div></div>
+      <div class="q"><button>Где хранятся ник и настройки?<span class="pm">+</span></button><div class="a"><div>Ник, выбранная игра и autostart — в <code class="inl">%APPDATA%\.antilose\profile.json</code>. Настройки фич — в <code class="inl">configs\*.alcfg</code> рядом с exe, последний запуск автосохраняется в <code class="inl">_last.alcfg</code>. Звуки — в <code class="inl">%APPDATA%\.antilose\sounds</code>.</div></div></div>
+      <div class="q"><button>Снег рисуется поверх игры?<span class="pm">+</span></button><div class="a"><div>Нет. Снег и гирлянда показываются только когда открыт лоадер или меню. Как только меню закрыто и CS2 в фокусе, окно снега скрывается. Watermark, наоборот, виден именно в игре — он для этого и сделан.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid2">
+      <div class="brand"><span class="mark"><span>AL</span></span><b>anti<i>lose</i></b></div>
+      <div class="flinks">
+        <a href="https://github.com/Dan1il-code/antilose.cheat.dan1il.team.github.io">github</a>
+        <a href="https://github.com/Dan1il-code/antilose.cheat.dan1il.team.github.io/releases">releases</a>
+        <a href="https://t.me/antilose_tg">telegram</a>
+        <a href="https://discord.gg/DFPu8rUNxr">discord</a>
+      </div>
+    </div>
+    <p class="disc">Проект предоставляется исключительно в образовательных и исследовательских целях. Автор не несёт ответственности за неправомерное использование, блокировки аккаунтов или любой ущерб. Использование в матчмейкинге — на ваш страх и риск.</p>
+    <p style="font:500 11.5px var(--mono);color:var(--dim);margin-top:12px">AntiLOSE © 2026 · 1.1 BETA · movement external · by dan1il</p>
+  </div>
+</footer>
+
+</div>
+
+<button id="top" aria-label="наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+<div id="toast"></div>
 
 <script>
-document.querySelectorAll('.copy').forEach(function(b){
-  b.addEventListener('click',function(){
-    var pre=b.closest('.codebox').querySelector('pre');
-    navigator.clipboard.writeText(pre.innerText).then(function(){
-      b.textContent='copied';b.classList.add('ok');
-      setTimeout(function(){b.textContent='copy';b.classList.remove('ok')},1400);
-    });
+(function(){
+"use strict";
+const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},
+             set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------- toast ---------- */
+let tT=0; const toastEl=$("#toast");
+function toast(msg,color){
+  toastEl.textContent=msg;
+  toastEl.style.borderColor=color||"var(--green)";
+  toastEl.style.color=color||"var(--green)";
+  toastEl.classList.add("show");
+  clearTimeout(tT); tT=setTimeout(()=>toastEl.classList.remove("show"),1700);
+}
+
+/* ---------- темы + снег ---------- */
+const snowCv=$("#snow"), sx=snowCv.getContext("2d");
+let flakes=[], snowRAF=0, snowOn=false;
+function sizeSnow(){snowCv.width=innerWidth;snowCv.height=innerHeight;}
+function buildFlakes(){
+  flakes=[]; const n=Math.round(clamp(innerWidth/14,60,140));
+  for(let i=0;i<n;i++)flakes.push({x:Math.random()*snowCv.width,y:Math.random()*snowCv.height,
+    r:1+Math.random()*2.3,s:.35+Math.random()*1.5,d:-.35+Math.random()*.7});
+}
+function snowLoop(){
+  sx.clearRect(0,0,snowCv.width,snowCv.height);
+  sx.fillStyle="rgba(255,255,255,.82)";
+  for(const f of flakes){
+    f.y+=f.s; f.x+=f.d;
+    if(f.y>snowCv.height+4){f.y=-4;f.x=Math.random()*snowCv.width;}
+    if(f.x<-4)f.x=snowCv.width+2; else if(f.x>snowCv.width+4)f.x=-2;
+    sx.beginPath(); sx.arc(f.x,f.y,f.r,0,6.2832); sx.fill();
+  }
+  snowRAF=requestAnimationFrame(snowLoop);
+}
+function setSnow(on){
+  if(on===snowOn)return; snowOn=on;
+  if(on){sizeSnow();buildFlakes();snowCv.style.display="block";cancelAnimationFrame(snowRAF);snowLoop();}
+  else{cancelAnimationFrame(snowRAF);snowRAF=0;sx.clearRect(0,0,snowCv.width,snowCv.height);snowCv.style.display="none";}
+}
+const THEME_SNOW={dark:false,newyear:true,frost:false};
+function applyTheme(t,quiet){
+  if(!THEME_SNOW.hasOwnProperty(t))t="dark";
+  document.documentElement.setAttribute("data-theme",t);
+  $$("#themes button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  setSnow(THEME_SNOW[t]);
+  store.set("al-theme",t);
+  drawCrosshair();
+  if(!quiet)toast("тема: "+t,"var(--blue)");
+}
+$$("#themes button").forEach(b=>b.addEventListener("click",()=>applyTheme(b.dataset.t)));
+addEventListener("resize",()=>{if(snowOn){sizeSnow();buildFlakes();}drawCrosshair();},{passive:true});
+
+/* ---------- навигация ---------- */
+const burger=$("#burger"), mob=$("#mobnav");
+burger.addEventListener("click",()=>mob.classList.toggle("open"));
+$$("#mobnav a").forEach(a=>a.addEventListener("click",()=>mob.classList.remove("open")));
+document.addEventListener("click",e=>{
+  if(mob.classList.contains("open")&&!mob.contains(e.target)&&!burger.contains(e.target))mob.classList.remove("open");
+});
+const navLinks=$$("#topnav a").concat($$("#mobnav a"));
+const secs=$$("section[id]");
+function spy(){
+  const y=scrollY+parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav"))+40;
+  let cur=secs[0]?secs[0].id:"";
+  for(const s of secs){if(s.offsetTop<=y)cur=s.id;}
+  navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur));
+  const h=document.documentElement.scrollHeight-innerHeight;
+  $("#prog").style.width=(h>0?clamp(scrollY/h,0,1)*100:0)+"%";
+  $("#top").classList.toggle("show",scrollY>640);
+}
+addEventListener("scroll",spy,{passive:true});
+$("#top").addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+
+/* ---------- reveal ---------- */
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}})},{threshold:.12,rootMargin:"0px 0px -40px"});
+  $$(".reveal").forEach((el,i)=>{el.style.transitionDelay=(Math.min(i%6,5)*55)+"ms";io.observe(el);});
+}else $$(".reveal").forEach(el=>el.classList.add("in"));
+
+/* ---------- копирование ---------- */
+async function copyText(txt){
+  try{ if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(txt);return true;} }catch(e){}
+  try{
+    const ta=document.createElement("textarea");
+    ta.value=txt; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.left="-9999px";
+    document.body.appendChild(ta); ta.select();
+    const ok=document.execCommand("copy"); document.body.removeChild(ta); return ok;
+  }catch(e){return false;}
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest(".copy"); if(!b||b.id==="cfgDl")return;
+  let txt="";
+  if(b.id==="cfgCopy")txt=JSON.stringify(buildConfig(),null,2);
+  else{const box=b.closest(".code"); const pre=box?$("pre",box):null; txt=pre?pre.innerText:"";}
+  if(!txt)return;
+  const ok=await copyText(txt);
+  if(ok){const old=b.textContent;b.textContent="copied";b.classList.add("done");
+    toast("скопировано в буфер");setTimeout(()=>{b.textContent=old;b.classList.remove("done")},1400);}
+  else toast("не удалось скопировать","var(--amber)");
+});
+
+/* ---------- вкладки скриптов ---------- */
+$$("#stabs button").forEach(b=>b.addEventListener("click",()=>{
+  $$("#stabs button").forEach(x=>x.classList.toggle("on",x===b));
+  $$(".tabpane").forEach(p=>p.classList.toggle("on",p.id==="pane-"+b.dataset.p));
+}));
+
+/* ---------- фильтр фич ---------- */
+$$("#filters button").forEach(b=>b.addEventListener("click",()=>{
+  $$("#filters button").forEach(x=>x.classList.toggle("on",x===b));
+  const f=b.dataset.f; let n=0;
+  $$("#fgrid .f").forEach(c=>{const show=(f==="all"||c.dataset.c===f);c.classList.toggle("hide",!show);if(show)n++;});
+  toast(n+" фич"+(n%10===1&&n%100!==11?"а":"")+" в категории","var(--blue)");
+}));
+
+/* ---------- поиск по API ---------- */
+const rows=$$("#apitable tbody tr"), aq=$("#apiq"), ac=$("#apicount"), ae=$("#apiempty");
+function filterApi(){
+  const q=aq.value.trim().toLowerCase(); let n=0;
+  rows.forEach(r=>{const hit=!q||r.textContent.toLowerCase().includes(q);r.style.display=hit?"":"none";if(hit)n++;});
+  ac.textContent=n; ae.style.display=n?"none":"block";
+}
+aq.addEventListener("input",filterApi); filterApi();
+
+/* ---------- FAQ ---------- */
+$$("#faq .q").forEach(q=>{
+  const btn=$("button",q), a=$(".a",q);
+  btn.setAttribute("aria-expanded","false");
+  btn.addEventListener("click",()=>{
+    const open=q.classList.toggle("open");
+    btn.setAttribute("aria-expanded",open?"true":"false");
+    a.style.maxHeight=open?(a.scrollHeight+8)+"px":"0px";
   });
 });
+addEventListener("resize",()=>{$$("#faq .q.open").forEach(q=>{const a=$(".a",q);a.style.maxHeight=(a.scrollHeight+8)+"px";});},{passive:true});
+
+/* ---------- watermark ---------- */
+const nickIn=$("#nickIn"), wmNick=$("#wmNick");
+function syncNick(){const v=(nickIn.value.trim()||"User").slice(0,24);wmNick.textContent=v;}
+nickIn.addEventListener("input",syncNick); syncNick();
+function tickClock(){$("#wmTime").textContent=new Date().toTimeString().slice(0,8);}
+tickClock(); setInterval(tickClock,1000);
+let simFps=204;
+setInterval(()=>{
+  simFps=clamp(simFps+Math.round((Math.random()-.5)*14),168,252);
+  $("#wmFps").textContent=simFps+" fps";
+  $("#wmMs").textContent=Math.max(1,Math.round(1000/simFps))+" ms";
+},1300);
+
+/* ---------- КОНФИГ ---------- */
+const DEF={nick:"dan1il",key:"insert",theme:"dark",dock:"top",
+  bhop:true,mode:"standard",fps:144,snap:false,stop:true,cap:100,
+  as:false,asMs:30,ar:false,arTrig:"lmb",arArm:"hold",arMs:150,
+  ah:false,ahDir:"right",ahMode:"toggle",ahPx:1200,ahInt:120,
+  xon:true,xstyle:"cross",xcol:"#00ff66",xsize:8,xthick:2,xgap:4,xdot:2,xalpha:100,xout:true,
+  tw:true,ks:false,kt:"antilose",ups:false,fg:false};
+const MAP={nick:"#cNick",key:"#cKey",theme:"#cTheme",dock:"#cDock",bhop:"#cBhop",mode:"#cMode",
+  fps:"#cFps",snap:"#cSnap",stop:"#cStop",cap:"#cCap",as:"#cAs",asMs:"#cAsMs",ar:"#cAr",
+  arTrig:"#cArTrig",arArm:"#cArArm",arMs:"#cArMs",ah:"#cAh",ahDir:"#cAhDir",ahMode:"#cAhMode",
+  ahPx:"#cAhPx",ahInt:"#cAhInt",xon:"#cXon",xstyle:"#cXstyle",xcol:"#cXcol",xsize:"#cXsize",
+  xthick:"#cXthick",xgap:"#cXgap",xdot:"#cXdot",xalpha:"#cXalpha",xout:"#cXout",
+  tw:"#cTw",ks:"#cKs",kt:"#cKt",ups:"#cUps",fg:"#cFg"};
+const OUTS={fps:["#oFps",v=>v],cap:["#oCap",v=>v+" ms"],asMs:["#oAsMs",v=>v+" ms"],
+  arMs:["#oArMs",v=>v+" ms"],ahPx:["#oAhPx",v=>v+" px"],ahInt:["#oAhInt",v=>v+" ms"],
+  xsize:["#oXsize",v=>v],xthick:["#oXthick",v=>v],xgap:["#oXgap",v=>v],
+  xdot:["#oXdot",v=>v],xalpha:["#oXalpha",v=>v+"%"]};
+
+function readUI(){
+  const s={};
+  for(const k in MAP){
+    const el=$(MAP[k]); if(!el)continue;
+    if(el.type==="checkbox")s[k]=el.checked;
+    else if(el.type==="range")s[k]=parseInt(el.value,10);
+    else s[k]=el.value;
+  }
+  s.nick=(s.nick||"User").trim().slice(0,24)||"User";
+  s.kt=(s.kt||"").replace(/[;\r\n"]/g," ").trim().slice(0,120);
+  return s;
+}
+function writeUI(s){
+  for(const k in MAP){
+    const el=$(MAP[k]); if(!el||!(k in s))continue;
+    if(el.type==="checkbox")el.checked=!!s[k]; else el.value=s[k];
+  }
+  paintOuts();
+}
+function paintOuts(){for(const k in OUTS){const o=$(OUTS[k][0]);if(o)o.textContent=OUTS[k][1]($(MAP[k]).value);}}
+
+function buildConfig(){
+  const s=readUI();
+  return {
+    version:"1.1 BETA", nickname:s.nick, menu_key:s.key, theme:s.theme, dock:s.dock, tab:"misc",
+    bhop:s.bhop, mode:s.mode, bhop_fps:s.fps,
+    snaptap:s.snap, autostop:s.stop, autostop_cap_ms:s.cap,
+    autoshoot:s.as, autoshoot_ms:s.asMs,
+    autorevolver:s.ar, autorevolver_ms:s.arMs, autorevolver_trigger:s.arTrig,
+    autorevolver_arm:s.arArm, autorevolver_key:"c",
+    antihit:s.ah, antihit_mode:s.ahMode, antihit_dir:s.ahDir,
+    antihit_px:s.ahPx, antihit_interval:s.ahInt, antihit_key:"x",
+    crosshair:{on:s.xon,style:s.xstyle,color:s.xcol,size:s.xsize,thick:s.xthick,
+      gap:s.xgap,dot:s.xdot,outline:s.xout,alpha:s.xalpha,ox:0,oy:0},
+    tweek:s.tw, tw_kill_say:s.ks, tw_kill_text:s.kt,
+    tw_bomb:true, tw_beeps:true, tw_round_alert:false, tw_anti_afk:false, tw_fps_limit:0,
+    ups:s.ups, ups_mode:"75%", ups_custom:66,
+    fg:s.fg, fg_mode:"x2", fg_mult:2, fg_cap:50, fg_flow:25,
+    scripts:[]
+  };
+}
+function hlJSON(o){
+  const raw=JSON.stringify(o,null,2);
+  return raw.replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/"([^"\\]*(?:\\.[^"\\]*)*)"(\s*:)/g,'<span class="jk">"$1"</span>$2')
+    .replace(/:\s*"([^"\\]*(?:\\.[^"\\]*)*)"/g,': <span class="jv">"$1"</span>')
+    .replace(/:\s*(-?\d+(?:\.\d+)?)/g,': <span class="jn">$1</span>')
+    .replace(/:\s*(true|false|null)/g,': <span class="jb">$1</span>');
+}
+const cfgOut=$("#cfgOut"), cfgName=$("#cfgName");
+function renderConfig(){
+  const c=buildConfig();
+  cfgOut.innerHTML=hlJSON(c);
+  cfgName.textContent=(c.nickname.replace(/[^\w\-а-яА-ЯёЁ]/g,"_")||"default")+".alcfg";
+}
+
+/* ---------- превью прицела ---------- */
+const xc=$("#xcanvas"), xctx=xc.getContext("2d");
+function drawCrosshair(){
+  if(!xctx)return;
+  const s=readUI();
+  const cssW=xc.clientWidth||220, cssH=xc.clientHeight||220;
+  const dpr=clamp(window.devicePixelRatio||1,1,2);
+  if(xc.width!==Math.round(cssW*dpr)||xc.height!==Math.round(cssH*dpr)){
+    xc.width=Math.round(cssW*dpr); xc.height=Math.round(cssH*dpr);
+  }
+  xctx.setTransform(dpr,0,0,dpr,0,0);
+  xctx.clearRect(0,0,cssW,cssH);
+  const cs=getComputedStyle(document.documentElement);
+  const bg=cs.getPropertyValue("--bg2").trim()||"#0a0c13";
+  xctx.fillStyle=bg; xctx.fillRect(0,0,cssW,cssH);
+  // сетка-фон
+  xctx.strokeStyle=cs.getPropertyValue("--line").trim()||"#242a3a";
+  xctx.globalAlpha=.55; xctx.lineWidth=1;
+  for(let i=22;i<cssW;i+=22){xctx.beginPath();xctx.moveTo(i+.5,0);xctx.lineTo(i+.5,cssH);xctx.stroke();}
+  for(let j=22;j<cssH;j+=22){xctx.beginPath();xctx.moveTo(0,j+.5);xctx.lineTo(cssW,j+.5);xctx.stroke();}
+  xctx.globalAlpha=1;
+  if(!s.xon){
+    xctx.fillStyle=cs.getPropertyValue("--dim").trim()||"#8b93a7";
+    xctx.font='600 11px "JetBrains Mono",monospace'; xctx.textAlign="center";
+    xctx.fillText("оверлей выключен",cssW/2,cssH/2);
+    return;
+  }
+  const cx=cssW/2, cy=cssH/2;
+  const scale=Math.min(1.9,Math.max(.8,cssW/220));
+  const t=Math.max(1,s.xthick)*scale, g=s.xgap*scale, L=Math.max(1,s.xsize)*scale;
+  let d=s.xdot; if(s.xstyle==="dot")d=Math.max(1,d);
+  xctx.globalAlpha=clamp(s.xalpha,10,100)/100;
+  xctx.lineCap="butt";
+  function line(x1,y1,x2,y2){
+    if(s.xout){xctx.strokeStyle="#000";xctx.lineWidth=t+2*scale;
+      xctx.beginPath();xctx.moveTo(x1,y1);xctx.lineTo(x2,y2);xctx.stroke();}
+    xctx.strokeStyle=s.xcol;xctx.lineWidth=t;
+    xctx.beginPath();xctx.moveTo(x1,y1);xctx.lineTo(x2,y2);xctx.stroke();
+  }
+  if(s.xstyle==="cross"||s.xstyle==="cross+dot"||s.xstyle==="t-shape"){
+    line(cx-g-L,cy,cx-g,cy); line(cx+g,cy,cx+g+L,cy); line(cx,cy+g,cx,cy+g+L);
+    if(s.xstyle!=="t-shape")line(cx,cy-g-L,cx,cy-g);
+  }
+  if(s.xstyle==="circle"||s.xstyle==="circle+dot"){
+    const r=g+L;
+    if(s.xout){xctx.strokeStyle="#000";xctx.lineWidth=t+2*scale;
+      xctx.beginPath();xctx.arc(cx,cy,r,0,6.2832);xctx.stroke();}
+    xctx.strokeStyle=s.xcol;xctx.lineWidth=t;
+    xctx.beginPath();xctx.arc(cx,cy,r,0,6.2832);xctx.stroke();
+  }
+  if((s.xstyle==="dot"||s.xstyle==="cross+dot"||s.xstyle==="circle+dot")&&d>0){
+    const rr=d*scale;
+    if(s.xout){xctx.fillStyle="#000";xctx.beginPath();xctx.arc(cx,cy,rr+1*scale,0,6.2832);xctx.fill();}
+    xctx.fillStyle=s.xcol;xctx.beginPath();xctx.arc(cx,cy,rr,0,6.2832);xctx.fill();
+  }
+  xctx.globalAlpha=1;
+}
+
+function refresh(){paintOuts();renderConfig();drawCrosshair();}
+Object.values(MAP).forEach(sel=>{
+  const el=$(sel); if(!el)return;
+  el.addEventListener("input",refresh);
+  el.addEventListener("change",refresh);
+});
+$("#cReset").addEventListener("click",()=>{writeUI(DEF);refresh();toast("сброшено к значениям по умолчанию","var(--blue)");});
+$("#cRand").addEventListener("click",()=>{
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const ri=(a,b)=>Math.floor(a+Math.random()*(b-a+1));
+  const s=Object.assign({},DEF,{
+    mode:pick(["superfast","fast","standard","slow","stable","custom"]),
+    fps:ri(60,400), bhop:Math.random()>.25, snap:Math.random()>.6, stop:Math.random()>.4,
+    cap:ri(40,100), as:Math.random()>.6, asMs:ri(12,80),
+    ar:Math.random()>.7, arTrig:pick(["lmb","rmb"]), arArm:pick(["always","toggle","hold"]), arMs:ri(100,260),
+    ah:Math.random()>.6, ahDir:pick(["left","right","up","down"]), ahMode:pick(["toggle","hold"]),
+    ahPx:ri(200,1800), ahInt:ri(40,400),
+    xon:true, xstyle:pick(["cross","dot","cross+dot","t-shape","circle","circle+dot"]),
+    xcol:"#"+Array.from({length:3},()=>ri(60,255).toString(16).padStart(2,"0")).join(""),
+    xsize:ri(3,20), xthick:ri(1,4), xgap:ri(0,12), xdot:ri(0,4), xalpha:ri(60,100),
+    xout:Math.random()>.25, theme:pick(["dark","newyear","frost"])
+  });
+  if(s.snap)s.stop=false;
+  writeUI(s); refresh(); toast("случайный профиль","var(--violet)");
+});
+$("#cfgDl").addEventListener("click",()=>{
+  const c=buildConfig();
+  const name=(c.nickname.replace(/[^\w\-а-яА-ЯёЁ]/g,"_")||"default")+".alcfg";
+  try{
+    const blob=new Blob([JSON.stringify(c,null,2)],{type:"application/json;charset=utf-8"});
+    const url=URL.createObjectURL(blob), a=document.createElement("a");
+    a.href=url; a.download=name; document.body.appendChild(a); a.click();
+    document.body.removeChild(a); setTimeout(()=>URL.revokeObjectURL(url),1500);
+    toast("скачан "+name);
+  }catch(e){toast("браузер заблокировал скачивание","var(--amber)");}
+});
+/* snap-tap и auto-stop взаимоисключимы */
+$("#cSnap").addEventListener("change",function(){if(this.checked&&$("#cStop").checked){$("#cStop").checked=false;refresh();}});
+$("#cStop").addEventListener("change",function(){if(this.checked&&$("#cSnap").checked){$("#cSnap").checked=false;refresh();}});
+
+/* ---------- старт ---------- */
+applyTheme(store.get("al-theme","dark"),true);
+writeUI(DEF);
+refresh();
+spy();
+addEventListener("load",()=>{drawCrosshair();spy();});
+})();
 </script>
 </body>
 </html>
